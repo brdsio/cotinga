@@ -2,11 +2,31 @@
 
 ## Preparar
 
-1. Suba o app como no [README](README.md#para-desenvolver).
+1. Suba o app seguindo [Desenvolver](#desenvolver).
 2. Leia o [`AGENTS.md`](AGENTS.md) da raiz e o da parte que vai mudar. As
    regras valem para pessoas e agentes.
 3. Instale os hooks: `uvx pre-commit install`. Eles formatam o que você
    commita.
+
+## Desenvolver
+
+Precisa do [uv](https://docs.astral.sh/uv/) e do Node.js (a CI e as
+imagens usam a versão 24). O uv instala o Python e o `sqlcipher3`, que traz
+o SQLCipher.
+
+```sh
+cd backend
+uv sync
+uv run python -m app.sources.data_packages install
+cd ../frontend
+npm install
+npm run dev
+```
+
+O comando `install` prepara a [cópia inicial dos dados de mercado](docs/pacotes-de-dados.md).
+
+Abra `http://localhost:3000` e crie a sua conta. O comando sobe o Next.js
+na porta 3000 e o FastAPI na 8000; `Ctrl+C` encerra os dois.
 
 ## Fluxo
 

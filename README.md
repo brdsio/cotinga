@@ -16,29 +16,7 @@ fica num banco criptografado na sua máquina.
 O código é distribuído sob a [GNU AGPL v3.0](LICENSE): quem oferecer uma
 versão modificada como serviço precisa publicar o código dela.
 
-## Rodar
-
-### Para desenvolver
-
-Precisa do [uv](https://docs.astral.sh/uv/) e do Node.js (a CI e as
-imagens usam a versão 24). O uv instala o Python e o `sqlcipher3`, que traz
-o SQLCipher.
-
-```sh
-cd backend
-uv sync
-uv run python -m app.sources.data_packages install
-cd ../frontend
-npm install
-npm run dev
-```
-
-O comando `install` prepara a [cópia inicial dos dados de mercado](docs/pacotes-de-dados.md).
-
-Abra `http://localhost:3000` e crie a sua conta. O comando sobe o Next.js
-na porta 3000 e o FastAPI na 8000; `Ctrl+C` encerra os dois.
-
-### Com Docker
+## Rodar com Docker
 
 ```sh
 docker compose up --build -d
@@ -51,13 +29,25 @@ local e tem chave própria.
 > pasta do projeto, e sem ela o banco não abre. Veja
 > [como exportar](docs/operacao.md#a-chave-do-banco).
 
+## Usar com um assistente via MCP
+
+Inicie o Cotinga, crie sua conta e abra a pasta do projeto em um assistente
+com suporte a MCP, como o Claude Code. Peça ao assistente para configurar a
+conexão. Você pode usar este pedido:
+
+> Leia `docs/mcp.md` e configure o servidor MCP do Cotinga neste assistente.
+> Use a instalação do Cotinga que já está rodando e confirme que as
+> ferramentas do servidor aparecem.
+
+O [guia do MCP](docs/mcp.md#configurar) tem a configuração para Docker,
+instalações locais e clientes configurados por JSON.
+
 ## Documentação
 
 | Você quer | Leia |
 |---|---|
 | Começar a usar | [Primeiros passos](docs/uso.md) |
 | Configurar, guardar a chave, fazer backup, atualizar | [Operação](docs/operacao.md) |
-| Usar com Claude ou outro assistente | [Servidor MCP](docs/mcp.md) |
 | Entender o que uma tela mostra | [Investimentos](docs/telas/investimentos.md), [Operações](docs/telas/operacoes.md), [Evolução](docs/telas/evolucao.md), [Imposto de renda](docs/telas/imposto-de-renda.md), [Alocação](docs/telas/alocacao.md), [Liquidez](docs/telas/liquidez.md), [Garantias](docs/telas/garantias.md), [Conta e navegação](docs/telas/conta-e-navegacao.md) |
 | Saber de onde vêm os preços | [Dados de mercado](docs/dados-de-mercado.md) |
 | Entender o código | [Arquitetura](docs/arquitetura.md), [backend](backend/README.md), [frontend](frontend/README.md), [interface](docs/interface.md) |
