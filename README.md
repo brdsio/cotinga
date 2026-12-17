@@ -16,6 +16,8 @@ fica num banco criptografado na sua máquina.
 O código é distribuído sob a [GNU AGPL v3.0](LICENSE): quem oferecer uma
 versão modificada como serviço precisa publicar o código dela.
 
+<img width="1506" height="803" alt="evolucao" src="https://github.com/user-attachments/assets/d9eb11bc-f5a2-4fc9-b5b1-c207710f84d2" />
+
 ## Rodar com Docker
 
 ```sh
