@@ -10,7 +10,29 @@ enviado ao provedor do modelo**, como qualquer texto da conversa.
 
 ## Configurar
 
-Abra o app e crie a conta antes. No Claude Code:
+Abra o app e crie a conta antes. Use a configuração que corresponde à
+instalação do Cotinga para acessar o banco e a chave dessa instalação.
+
+### Cotinga no Docker
+
+Com o serviço `backend` rodando, configure o cliente para iniciar o MCP
+dentro do próprio contêiner. Substitua o caminho pelo caminho absoluto do
+`compose.yaml` no seu computador.
+
+```json
+{
+  "mcpServers": {
+    "cotinga": {
+      "command": "docker",
+      "args": ["compose", "-f", "/caminho/cotinga/compose.yaml", "exec", "-T", "backend", "python", "-m", "app.mcp_server"]
+    }
+  }
+}
+```
+
+### Cotinga instalado localmente
+
+No Claude Code:
 
 ```sh
 claude mcp add cotinga -- uv --directory /caminho/cotinga/backend run python -m app.mcp_server
