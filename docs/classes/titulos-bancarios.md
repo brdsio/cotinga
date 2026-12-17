@@ -43,9 +43,8 @@ nome.
 
 O título guarda o emissor como o cadastro o descrevia na data da primeira
 aplicação registrada: o último trimestre até ela ou, na falta, o seguinte.
-A página mostra o cadastro atual e, se o
-conglomerado mudou, também o de então. Se o emissor não está no cadastro, só é
-aceito quando já existe um título dele registrado.
+Se o emissor não está no cadastro, só é aceito quando já existe um título dele
+registrado.
 
 O conglomerado define o limite da garantia: veja
 [Garantias](../telas/garantias.md).
@@ -193,6 +192,8 @@ e preço, ele abre como compra no secundário. Os campos estão em
 ## Página do título
 
 Fica em `/investments/[id]`, com filtro opcional de portfólio e plataforma.
+Não há seção de cadastro do emissor, conglomerado e garantidor nessa página;
+a cobertura pode ser consultada em [Garantias](../telas/garantias.md).
 
 | Parte | O que mostra |
 | --- | --- |
@@ -200,7 +201,6 @@ Fica em `/investments/[id]`, com filtro opcional de portfólio e plataforma.
 | Resumo, encerrado | total resgatado, investido, resultado depois do imposto e retidos |
 | Gráfico | valor na curva por dia útil; preço de R$ 1.000 aplicados no primeiro dia ou, no secundário, o PU da primeira compra |
 | Aplicações | cada lote aberto: investido, bruto, rendimento, imposto estimado e líquido |
-| Emissor | cadastro, conglomerado e garantidor |
 | Histórico | operações, com editar e excluir, e o vencimento calculado |
 | Sobre o cálculo | as regras e os avisos do título |
 

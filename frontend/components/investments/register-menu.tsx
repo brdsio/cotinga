@@ -40,11 +40,11 @@ export function RegisterMenu({
       >
         <DropdownMenuGroup>
           <DropdownMenuLabel>Bolsa</DropdownMenuLabel>
-          <DropdownMenuItem render={<Link href={importHref} />}>
-            Importar notas de corretagem
-          </DropdownMenuItem>
           <DropdownMenuItem onClick={onManual}>
             Operação na bolsa
+          </DropdownMenuItem>
+          <DropdownMenuItem render={<Link href={importHref} />}>
+            Importar notas de corretagem
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
