@@ -1,0 +1,86 @@
+[project]
+name = "cotinga-backend"
+version = "0.1.0"
+description = "API do Cotinga"
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.17.0,<2",
+    "argon2-cffi>=25.1.0,<26",
+    "beautifulsoup4>=4.12,<5",
+    "curl-cffi>=0.17.0",
+    "email-validator>=2.3.0,<3",
+    "fastapi>=0.120.0,<1",
+    "httpx>=0.28.1,<1",
+    "keyring>=25,<26",
+    "mcp>=2.3,<3",
+    "openpyxl>=3.1,<4",
+    "pdfplumber>=0.11,<0.12",
+    "pyarrow>=20,<25",
+    "python-dotenv>=1.1.1,<2",
+    "sqlcipher3>=0.6.4,<0.7",
+    "sqlmodel>=0.0.27,<0.1",
+    "tzdata>=2026.1",
+    "uvicorn[standard]>=0.38.0,<1",
+]
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.17",
+    "pytest>=8.4.2,<10",
+    "pytest-cov>=7.0.0,<8",
+    "ruff>=0.17.6,<0.18",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# Explicit so every machine and the CI check the same thing.
+select = [
+    "E", "W",  # pycodestyle, including E501 (line length)
+    "F",       # pyflakes: unused imports, undefined names
+    "I",       # isort: import order
+    "UP",      # pyupgrade: Python 3.12 syntax
+    "B",       # bugbear: common traps
+    "SIM",     # simplifications
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Fixture rows (CSV, XML, JSON) and SQL constraints read better on one line.
+"tests/*" = ["E501"]
+"alembic/versions/*" = ["E501"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI parameter markers are safe as defaults.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header", "fastapi.Cookie", "fastapi.Body"]
+
+# The order of the packages in app/ (docs/arquitetura.md): each layer imports only the
+# ones below it, and the asset classes do not import one another.
+# `uv run lint-imports` checks it; the CI runs it.
+[tool.importlinter]
+root_package = "app"
+
+[[tool.importlinter.contracts]]
+name = "Camadas de app/"
+type = "layers"
+layers = [
+    "app.main",
+    "app.routers | app.jobs | app.mcp_server",
+    "app.dependencies",
+    "app.runtime",
+    "app.reports | app.brokerage_notes",
+    "app.investments",
+    "app.listed | app.funds | app.government_bonds | app.bank_securities | app.corporate_debt",
+    "app.core",
+    "app.market",
+    "app.sources",
+    "app.schemas : app.database : app.migrations : app.models : app.security : app.request_guard : app.background : app.config : app.database_key : app.version",
+]

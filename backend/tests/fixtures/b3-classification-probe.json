@@ -1,0 +1,1036 @@
+[
+  {
+    "path": "/fundsProxy/fundsCall/GetListedFundsSIG/",
+    "params": {
+      "typeFund": 7,
+      "pageNumber": 1,
+      "pageSize": 20,
+      "keyword": "HGLG",
+      "language": "pt-br"
+    },
+    "url": "https://sistemaswebb3-listados.b3.com.br/fundsProxy/fundsCall/GetListedFundsSIG/eyJ0eXBlRnVuZCI6IDcsICJwYWdlTnVtYmVyIjogMSwgInBhZ2VTaXplIjogMjAsICJrZXl3b3JkIjogIkhHTEciLCAibGFuZ3VhZ2UiOiAicHQtYnIifQ==",
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/fundsProxy/fundsCall/GetDetailFundSIG/",
+    "params": {
+      "typeFund": 7,
+      "identifierFund": "38065012000177",
+      "language": "pt-br"
+    },
+    "url": "https://sistemaswebb3-listados.b3.com.br/fundsProxy/fundsCall/GetDetailFundSIG/eyJ0eXBlRnVuZCI6IDcsICJpZGVudGlmaWVyRnVuZCI6ICIzODA2NTAxMjAwMDE3NyIsICJsYW5ndWFnZSI6ICJwdC1iciJ9",
+    "status": 200,
+    "response": ""
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetDetail/",
+    "params": {
+      "codeCVM": "9512",
+      "language": "pt-br"
+    },
+    "url": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/eyJjb2RlQ1ZNIjogIjk1MTIiLCAibGFuZ3VhZ2UiOiAicHQtYnIifQ==",
+    "status": 200,
+    "response": {
+      "issuingCompany": "PETR",
+      "companyName": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+      "tradingName": "PETROBRAS",
+      "cnpj": "33000167000101",
+      "industryClassification": "Petróleo. Gás e Biocombustíveis / Petróleo. Gás e Biocombustíveis / Exploração. Refino e Distribuição",
+      "industryClassificationEng": null,
+      "activity": "Pesquisa. lavra. refinação. processamento. comércio e transporte de petróleo. de seus derivados. de gás natural e de outros hidrocarbonetos fluidos. além das atividades vinculadas à energia.",
+      "website": "www.petrobras.com.br",
+      "hasQuotation": "S",
+      "status": "A",
+      "marketIndicator": "17",
+      "market": "BOVESPA NIVEL 2",
+      "institutionCommon": "BRADESCO",
+      "institutionPreferred": "BRADESCO",
+      "code": "PETR4",
+      "codeCVM": "9512",
+      "lastDate": "04/11/2026 23:35:49",
+      "otherCodes": [
+        {
+          "code": "PETR3",
+          "isin": "BRPETRACNOR9"
+        },
+        {
+          "code": "PETR4",
+          "isin": "BRPETRACNPR6"
+        },
+        {
+          "code": "PETR-DEB62",
+          "isin": "BRPETRDBS092"
+        }
+      ],
+      "hasEmissions": false,
+      "hasBDR": false,
+      "typeBDR": null,
+      "describleCategoryBVMF": null,
+      "dateQuotation": "20/07/1977"
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetDetail/",
+    "params": {
+      "codeCVM": "4170",
+      "language": "pt-br"
+    },
+    "url": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetDetail/eyJjb2RlQ1ZNIjogIjQxNzAiLCAibGFuZ3VhZ2UiOiAicHQtYnIifQ==",
+    "status": 200,
+    "response": {
+      "issuingCompany": "VALE",
+      "companyName": "VALE S.A.",
+      "tradingName": "VALE",
+      "cnpj": "33592510000154",
+      "industryClassification": "Materiais Básicos / Mineração / Minerais Metálicos",
+      "industryClassificationEng": null,
+      "activity": "Mineração",
+      "website": "",
+      "hasQuotation": "S",
+      "status": "A",
+      "marketIndicator": "18",
+      "market": "NOVO MERCADO",
+      "institutionCommon": "BRADESCO",
+      "institutionPreferred": "BRADESCO",
+      "code": "VALE3",
+      "codeCVM": "4170",
+      "lastDate": "04/11/2026 23:43:20",
+      "otherCodes": [
+        {
+          "code": "VALE3",
+          "isin": "BRVALEACNOR0"
+        },
+        {
+          "code": "VALE-DEB84",
+          "isin": "BRVALEDBS085"
+        }
+      ],
+      "hasEmissions": false,
+      "hasBDR": false,
+      "typeBDR": null,
+      "describleCategoryBVMF": null,
+      "dateQuotation": "01/04/1968"
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetInitialCompanies/",
+    "params": {
+      "company": "AAPL",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "url": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetInitialCompanies/eyJjb21wYW55IjogIkFBUEwiLCAicGFnZU51bWJlciI6IDEsICJwYWdlU2l6ZSI6IDIwLCAibGFuZ3VhZ2UiOiAicHQtYnIifQ==",
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetCompaniesBDR/",
+    "params": {
+      "company": "AAPL",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "url": "https://sistemaswebb3-listados.b3.com.br/listedCompaniesProxy/CompanyCall/GetCompaniesBDR/eyJjb21wYW55IjogIkFBUEwiLCAicGFnZU51bWJlciI6IDEsICJwYWdlU2l6ZSI6IDIwLCAibGFuZ3VhZ2UiOiAicHQtYnIifQ==",
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 1,
+        "totalPages": 1
+      },
+      "results": [
+        {
+          "codeCVM": "50024",
+          "issuingCompany": "AAPL",
+          "companyName": "APPLE INC.",
+          "tradingName": "APPLE",
+          "cnpj": "0",
+          "hasQuotation": "S",
+          "status": "A",
+          "marketIndicator": "14",
+          "market": "BDR / CDA",
+          "dateQuotation": "02/09/2013",
+          "dateCVM": "20/08/2010",
+          "sector": "Não Classificados",
+          "subSector": "Não Classificado",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "sectorEng": "Not Classified",
+          "subSectorEng": "Not Classified",
+          "codeCategoryBVMF": "6",
+          "codeBVMF": "14",
+          "codeLevel": "4",
+          "typeBDR": "DRN",
+          "hasBDR": true,
+          "type": "4",
+          "dateListing": "20/08/2010",
+          "describleCategoryBVMF": null
+        }
+      ]
+    }
+  },
+  {
+    "path": "/fundsProxy/fundsCall/GetListedFundsSIG/",
+    "params": {
+      "typeFund": 7,
+      "pageNumber": 1,
+      "pageSize": 20,
+      "keyword": "",
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/fundsProxy/fundsCall/GetListedFundsSIG/",
+    "params": {
+      "typeFund": 27,
+      "pageNumber": 1,
+      "pageSize": 20,
+      "keyword": "HGLG",
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/fundsProxy/fundsCall/GetListedFundsSIG/",
+    "params": {
+      "typeFund": 27,
+      "pageNumber": 1,
+      "pageSize": 20,
+      "keyword": "",
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/fundsProxy/fundsCall/GetListedFundsSIG/",
+    "params": {
+      "typeFund": 19,
+      "pageNumber": 1,
+      "pageSize": 20,
+      "keyword": "BOVA",
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetDetail/",
+    "params": {
+      "codeCVM": "50024",
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "issuingCompany": "AAPL",
+      "companyName": "APPLE INC.",
+      "tradingName": "APPLE",
+      "cnpj": null,
+      "industryClassification": "Não Classificados / Não Classificado / Não Classificados",
+      "industryClassificationEng": null,
+      "activity": null,
+      "website": "www.apple.com.br",
+      "hasQuotation": "S",
+      "status": "A",
+      "marketIndicator": "14",
+      "market": "BDR / CDA",
+      "institutionCommon": "",
+      "institutionPreferred": "BANCO B3 S.A.",
+      "code": "AAPL34",
+      "codeCVM": "50024",
+      "lastDate": "04/11/2026 23:08:40",
+      "otherCodes": [
+        {
+          "code": "AAPL34",
+          "isin": "BRAAPLBDR004"
+        }
+      ],
+      "hasEmissions": false,
+      "hasBDR": true,
+      "typeBDR": "DRN",
+      "describleCategoryBVMF": null,
+      "dateQuotation": null
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetCompaniesBDR/",
+    "params": {
+      "company": "MSFT",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 1,
+        "totalPages": 1
+      },
+      "results": [
+        {
+          "codeCVM": "50156",
+          "issuingCompany": "MSFT",
+          "companyName": "MICROSOFT CORPORATION",
+          "tradingName": "MICROSOFT",
+          "cnpj": "0",
+          "hasQuotation": "S",
+          "status": "A",
+          "marketIndicator": "14",
+          "market": "BDR / CDA",
+          "dateQuotation": "02/09/2013",
+          "dateCVM": "09/11/2010",
+          "sector": "Não Classificados",
+          "subSector": "Não Classificado",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "sectorEng": "Not Classified",
+          "subSectorEng": "Not Classified",
+          "codeCategoryBVMF": "6",
+          "codeBVMF": "14",
+          "codeLevel": "4",
+          "typeBDR": "DRN",
+          "hasBDR": true,
+          "type": "4",
+          "dateListing": "09/11/2010",
+          "describleCategoryBVMF": null
+        }
+      ]
+    }
+  },
+  {
+    "method": "GetListedFundsSIG",
+    "params": {
+      "type": "7",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "keyword": "",
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "method": "GetListedFundsSIG",
+    "params": {
+      "typeFund": "7",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "method": "GetListFundsSIG",
+    "params": {
+      "typeFund": 7,
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 404,
+    "response": ""
+  },
+  {
+    "method": "GetListedFunds",
+    "params": {
+      "typeFund": 7,
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 404,
+    "response": ""
+  },
+  {
+    "method": "GetDetailFundSIG",
+    "params": {
+      "typeFund": 7,
+      "identifierFund": "11728688000147",
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": ""
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetInitialCompanies/",
+    "params": {
+      "company": "PETR",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 17,
+        "totalPages": 1
+      },
+      "results": [
+        {
+          "codeCVM": "916986",
+          "issuingCompany": "ACPE",
+          "companyName": "AÇU PETROLEO S.A.",
+          "tradingName": "ACU PETROLEO",
+          "cnpj": "21778678000170",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "900399",
+          "issuingCompany": "ATEM",
+          "companyName": "ATEMS DISTRIBUIDORA DE PETROLEO S/A",
+          "tradingName": "ATEMS",
+          "cnpj": "3987364000103",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "905406",
+          "issuingCompany": "MNTI",
+          "companyName": "BRASOIL MANATI EXPLORACAO PETROLIFERA S.A.",
+          "tradingName": "BRASOILPETRO",
+          "cnpj": "8845534000120",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "900110",
+          "issuingCompany": "RBPL",
+          "companyName": "DISTRIBUIDORA RIO BRANCO DE PETRÓLEO LTDA",
+          "tradingName": "RB PETROLEO",
+          "cnpj": "1256137000174",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "904417",
+          "issuingCompany": "IPIP",
+          "companyName": "IPIRANGA  PRODUTOS DE PETROLEO S.A.",
+          "tradingName": "IPIRANGAPROD",
+          "cnpj": "33337122000127",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "906917",
+          "issuingCompany": "PTRA",
+          "companyName": "PETRA ENERGIA S/A",
+          "tradingName": "PETRA",
+          "cnpj": "7243291000198",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "913533",
+          "issuingCompany": "PTGD",
+          "companyName": "PETRA GOLD SERVIÇOS FINANCEIROS S.A.",
+          "tradingName": "PETRA GOLD",
+          "cnpj": "25243894000171",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "9512",
+          "issuingCompany": "PETR",
+          "companyName": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+          "tradingName": "PETROBRAS",
+          "cnpj": "33000167000101",
+          "marketIndicator": "17",
+          "typeBDR": "",
+          "dateListing": "27/08/1968",
+          "status": "A",
+          "segment": "Exploração. Refino e Distribuição",
+          "segmentEng": "Exploration. Refining and Distribution",
+          "type": "1",
+          "market": "N2"
+        },
+        {
+          "codeCVM": "900298",
+          "issuingCompany": "PGER",
+          "companyName": "PETROLINA PE 584 LOCACAO DE EQUIPAMENTOS 915 LTDA.",
+          "tradingName": "PETROLINA PE",
+          "cnpj": "47983546000173",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "25780",
+          "issuingCompany": "RECV",
+          "companyName": "PETRORECÔNCAVO S.A.",
+          "tradingName": "PETRORECSA",
+          "cnpj": "3342704000130",
+          "marketIndicator": "18",
+          "typeBDR": "",
+          "dateListing": "03/05/2021",
+          "status": "A",
+          "segment": "Exploração. Refino e Distribuição",
+          "segmentEng": "Exploration. Refining and Distribution",
+          "type": "1",
+          "market": "NM"
+        },
+        {
+          "codeCVM": "910018",
+          "issuingCompany": "RIPI",
+          "companyName": "REFINARIA DE PETRÓLEO RIOGRANDENSE S.A.",
+          "tradingName": "RIOGRANDENSE",
+          "cnpj": "94845674000130",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Exploração. Refino e Distribuição",
+          "segmentEng": "Exploration. Refining and Distribution",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "907451",
+          "issuingCompany": "RPTL",
+          "companyName": "RIO PETROLEO SPE S/A COMPANHIA SECURITIZADORA DE C",
+          "tradingName": "RIOPETROLEOS",
+          "cnpj": "20139095000136",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "913095",
+          "issuingCompany": "SP3R",
+          "companyName": "SPE 3R PETROLEUM S.A.",
+          "tradingName": "SPE 3R PETRO",
+          "cnpj": "33443860000159",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "908283",
+          "issuingCompany": "SPTE",
+          "companyName": "SPE TRANSMISSORA DE ENERGIA LINHA VERDE I S.A.",
+          "tradingName": "SPE TELV",
+          "cnpj": "29568539000123",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "912782",
+          "issuingCompany": "SPLV",
+          "companyName": "SPE TRANSMISSORA DE ENERGIA LINHA VERDE II S.A.",
+          "tradingName": "SPE LVERDEII",
+          "cnpj": "29532071000117",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "910232",
+          "issuingCompany": "TPEN",
+          "companyName": "TPE - TRANSMISSORA PARAISO DE ENERGIA S.A.",
+          "tradingName": "TPE - TRANS",
+          "cnpj": "26796739000145",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "909655",
+          "issuingCompany": "ZMPT",
+          "companyName": "ZEMA CIA. DE PETROLEO",
+          "tradingName": "ZEMA",
+          "cnpj": "647154000170",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        }
+      ]
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetInitialCompanies/",
+    "params": {
+      "company": "VALE",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 12,
+        "totalPages": 1
+      },
+      "results": [
+        {
+          "codeCVM": "913574",
+          "issuingCompany": "ADAG",
+          "companyName": "ADECOAGRO VALE DO EVINHEMA S.A.",
+          "tradingName": "ADECOAGRO VA",
+          "cnpj": "7903169000109",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "909713",
+          "issuingCompany": "AGVL",
+          "companyName": "AGROINDS DO VALE DO SAO FCO S/A-AGROVALE",
+          "tradingName": "AGROVALE",
+          "cnpj": "13642699000135",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "900902",
+          "issuingCompany": "BION",
+          "companyName": "BIOENERGETICA VALE DO PARACATU S/A.",
+          "tradingName": "BIOPARACATU",
+          "cnpj": "8793343000162",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "900743",
+          "issuingCompany": "CCOP",
+          "companyName": "C.VALE - COOPERATIVA AGROINDUSTRIAL",
+          "tradingName": "C.VALE -",
+          "cnpj": "77863223000107",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "900765",
+          "issuingCompany": "FLOL",
+          "companyName": "FLORESTAL VALE DO CORISCO S.A. ",
+          "tradingName": "FLORESTAL VA",
+          "cnpj": "4788536000174",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "917490",
+          "issuingCompany": "ITTE",
+          "companyName": "NEOENERGIA VALE DO ITAJAÍ TRANSMISSÃO DE ENERGIA",
+          "tradingName": "NEOENERGIA",
+          "cnpj": "28443452000167",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "900358",
+          "issuingCompany": "PRAV",
+          "companyName": "PRAVALER S.A.",
+          "tradingName": "PRAVALER SA",
+          "cnpj": "4531065000114",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "900403",
+          "issuingCompany": "SPEV",
+          "companyName": "SPE VALE DOURADO ADMINISTRACAO S/A",
+          "tradingName": "SPE V DOURAD",
+          "cnpj": "55579547000185",
+          "marketIndicator": "99",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "519146",
+          "issuingCompany": "VLBN",
+          "companyName": "VALE BONITO AGROPECUÁRIA S.A.",
+          "tradingName": "VALE BONITO",
+          "cnpj": "1794428000116",
+          "marketIndicator": "7",
+          "typeBDR": "",
+          "dateListing": "08/06/2011",
+          "status": "A",
+          "segment": "Carga Inicial",
+          "segmentEng": "Carga inicial",
+          "type": "6",
+          "market": "MB"
+        },
+        {
+          "codeCVM": "909457",
+          "issuingCompany": "VTIJ",
+          "companyName": "VALE DO TIJUCO ACUCAR E ALCOOL S/A",
+          "tradingName": "VALEDOTIJUCO",
+          "cnpj": "8493354000127",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        },
+        {
+          "codeCVM": "4170",
+          "issuingCompany": "VALE",
+          "companyName": "VALE S.A.",
+          "tradingName": "VALE",
+          "cnpj": "33592510000154",
+          "marketIndicator": "18",
+          "typeBDR": "",
+          "dateListing": "04/04/1968",
+          "status": "A",
+          "segment": "Minerais Metálicos",
+          "segmentEng": "Metalic Minerals",
+          "type": "1",
+          "market": "NM"
+        },
+        {
+          "codeCVM": "909127",
+          "issuingCompany": "VLPR",
+          "companyName": "VALEPAR S/A",
+          "tradingName": "VALEPAR",
+          "cnpj": "1772413000157",
+          "marketIndicator": "1",
+          "typeBDR": "",
+          "dateListing": "31/12/9999",
+          "status": "A",
+          "segment": "Não Classificados",
+          "segmentEng": "Not Classified",
+          "type": "7",
+          "market": ""
+        }
+      ]
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetInitialCompanies/",
+    "params": {
+      "company": "HGLG",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetInitialCompanies/",
+    "params": {
+      "company": "RBHG",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetInitialCompanies/",
+    "params": {
+      "company": "BOVA",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetInitialCompanies/",
+    "params": {
+      "company": "IVVB",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetInitialCompanies/",
+    "params": {
+      "company": "MSFT",
+      "pageNumber": 1,
+      "pageSize": 20,
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "page": {
+        "pageNumber": 1,
+        "pageSize": 20,
+        "totalRecords": 0,
+        "totalPages": 0
+      },
+      "results": []
+    }
+  },
+  {
+    "path": "/listedCompaniesProxy/CompanyCall/GetDetail/",
+    "params": {
+      "codeCVM": "50156",
+      "language": "pt-br"
+    },
+    "status": 200,
+    "response": {
+      "issuingCompany": "MSFT",
+      "companyName": "MICROSOFT CORPORATION",
+      "tradingName": "MICROSOFT",
+      "cnpj": null,
+      "industryClassification": "Não Classificados / Não Classificado / Não Classificados",
+      "industryClassificationEng": null,
+      "activity": null,
+      "website": "WWW.MICROSOFT.COM",
+      "hasQuotation": "S",
+      "status": "A",
+      "marketIndicator": "14",
+      "market": "BDR / CDA",
+      "institutionCommon": "",
+      "institutionPreferred": "BANCO B3 S.A.",
+      "code": "MSFT34",
+      "codeCVM": "50156",
+      "lastDate": "04/11/2026 23:32:47",
+      "otherCodes": [
+        {
+          "code": "MSFT34",
+          "isin": "BRMSFTBDR005"
+        }
+      ],
+      "hasEmissions": false,
+      "hasBDR": true,
+      "typeBDR": "DRN",
+      "describleCategoryBVMF": null,
+      "dateQuotation": null
+    }
+  }
+]

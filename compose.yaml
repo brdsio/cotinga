@@ -1,0 +1,46 @@
+# Cotinga em contêineres, já em build de produção:
+#
+#   docker compose up --build -d
+#
+# Na primeira vez, o backend cria a chave do banco no volume "key", separado
+# do volume "data" onde fica o banco: um backup do banco não leva a chave
+# junto. A chave nunca entra na imagem, neste arquivo nem num .env.
+# Guarde uma cópia dela:
+#
+#   docker compose exec backend python -m app.database_key export
+#
+# Sem COTINGA_VERSION, as imagens são montadas a partir do código desta pasta
+# (tag "local"). Com COTINGA_VERSION=0.2.0 e sem --build, o Compose baixa as
+# imagens que a release v0.2.0 publicou no GitHub Container Registry.
+name: cotinga
+
+services:
+  backend:
+    image: ghcr.io/brdsio/cotinga-backend:${COTINGA_VERSION:-local}
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      COTINGA_DATABASE_KEY_FILE: /keys/database.key
+      COTINGA_ALLOWED_ORIGINS: http://localhost:${COTINGA_PORT:-3000},http://127.0.0.1:${COTINGA_PORT:-3000}
+    volumes:
+      - data:/data
+      - key:/keys
+
+  frontend:
+    image: ghcr.io/brdsio/cotinga-frontend:${COTINGA_VERSION:-local}
+    build:
+      context: ./frontend
+      args:
+        COTINGA_API_URL: http://backend:8000
+    restart: unless-stopped
+    # Sobe quando a API responde, para a primeira página não dar erro.
+    depends_on:
+      backend:
+        condition: service_healthy
+    # Só nesta máquina. Para abrir na rede, ponha um proxy com HTTPS na frente.
+    ports:
+      - 127.0.0.1:${COTINGA_PORT:-3000}:3000
+
+volumes:
+  data:
+  key:

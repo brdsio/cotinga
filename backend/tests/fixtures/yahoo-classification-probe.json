@@ -1,0 +1,788 @@
+{
+  "checked_at": "2026-11-05",
+  "instruments": [
+    {
+      "ticker": "PETR4",
+      "endpoints": {
+        "chart": {
+          "status": 200,
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/PETR4.SA?range=5d&interval=1d",
+          "response": {
+            "chart": {
+              "result": [
+                {
+                  "meta": {
+                    "currency": "BRL",
+                    "symbol": "PETR4.SA",
+                    "exchangeName": "SAO",
+                    "fullExchangeName": "São Paulo",
+                    "instrumentType": "EQUITY",
+                    "firstTradeDate": 946900800,
+                    "regularMarketTime": 1793912732,
+                    "hasPrePostMarketData": false,
+                    "gmtoffset": -10800,
+                    "timezone": "BRT",
+                    "exchangeTimezoneName": "America/Sao_Paulo",
+                    "regularMarketPrice": 45.95,
+                    "regularMarketChangePercent": -2.483,
+                    "fulldayPrice": 45.95,
+                    "fulldayChange": -1.17,
+                    "fulldayChangePercent": -2.483,
+                    "fiftyTwoWeekHigh": 59.79,
+                    "fiftyTwoWeekLow": 0.0,
+                    "regularMarketDayHigh": 0.0,
+                    "regularMarketDayLow": 0.0,
+                    "regularMarketVolume": 0,
+                    "longName": "Petróleo Brasileiro S.A. - Petrobras",
+                    "shortName": "PETROBRAS   PN      N2",
+                    "chartPreviousClose": 52.51,
+                    "priceHint": 2,
+                    "currentTradingPeriod": {
+                      "pre": {
+                        "timezone": "BRT",
+                        "end": 1793883600,
+                        "start": 1793882700,
+                        "gmtoffset": -10800
+                      },
+                      "regular": {
+                        "timezone": "BRT",
+                        "end": 1793908800,
+                        "start": 1793883600,
+                        "gmtoffset": -10800
+                      },
+                      "post": {
+                        "timezone": "BRT",
+                        "end": 1793912400,
+                        "start": 1793908800,
+                        "gmtoffset": -10800
+                      }
+                    },
+                    "dataGranularity": "1d",
+                    "range": "5d",
+                    "validRanges": [
+                      "1d",
+                      "5d",
+                      "1mo",
+                      "3mo",
+                      "6mo",
+                      "1y",
+                      "2y",
+                      "5y",
+                      "10y",
+                      "ytd",
+                      "max"
+                    ]
+                  }
+                }
+              ],
+              "error": null
+            }
+          },
+          "fields": {
+            "symbol": "PETR4.SA",
+            "instrumentType": "EQUITY",
+            "longName": "Petróleo Brasileiro S.A. - Petrobras",
+            "shortName": "PETROBRAS   PN      N2",
+            "exchangeName": "SAO",
+            "fullExchangeName": "São Paulo"
+          }
+        },
+        "quote": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v7/finance/quote?symbols=PETR4.SA",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        },
+        "summary": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/PETR4.SA?modules=price%2CassetProfile%2CfundProfile%2CquoteType",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"Invalid Crumb\"}}}"
+        }
+      }
+    },
+    {
+      "ticker": "VALE3",
+      "endpoints": {
+        "chart": {
+          "status": 200,
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/VALE3.SA?range=5d&interval=1d",
+          "response": {
+            "chart": {
+              "result": [
+                {
+                  "meta": {
+                    "currency": "BRL",
+                    "symbol": "VALE3.SA",
+                    "exchangeName": "SAO",
+                    "fullExchangeName": "São Paulo",
+                    "instrumentType": "EQUITY",
+                    "firstTradeDate": 946900800,
+                    "regularMarketTime": 1793928765,
+                    "hasPrePostMarketData": false,
+                    "gmtoffset": -10800,
+                    "timezone": "BRT",
+                    "exchangeTimezoneName": "America/Sao_Paulo",
+                    "regularMarketPrice": 62.67,
+                    "regularMarketChangePercent": 0.513,
+                    "fulldayPrice": 62.67,
+                    "fulldayChange": 0.32,
+                    "fulldayChangePercent": 0.513,
+                    "fiftyTwoWeekHigh": 91.62,
+                    "fiftyTwoWeekLow": 0.0,
+                    "regularMarketDayHigh": 0.0,
+                    "regularMarketDayLow": 0.0,
+                    "regularMarketVolume": 0,
+                    "longName": "Vale S.A.",
+                    "shortName": "VALE        ON      NM",
+                    "chartPreviousClose": 61.38,
+                    "priceHint": 2,
+                    "currentTradingPeriod": {
+                      "pre": {
+                        "timezone": "BRT",
+                        "start": 1793882700,
+                        "end": 1793883600,
+                        "gmtoffset": -10800
+                      },
+                      "regular": {
+                        "timezone": "BRT",
+                        "start": 1793883600,
+                        "end": 1793908800,
+                        "gmtoffset": -10800
+                      },
+                      "post": {
+                        "timezone": "BRT",
+                        "start": 1793908800,
+                        "end": 1793912400,
+                        "gmtoffset": -10800
+                      }
+                    },
+                    "dataGranularity": "1d",
+                    "range": "5d",
+                    "validRanges": [
+                      "1d",
+                      "5d",
+                      "1mo",
+                      "3mo",
+                      "6mo",
+                      "1y",
+                      "2y",
+                      "5y",
+                      "10y",
+                      "ytd",
+                      "max"
+                    ]
+                  }
+                }
+              ],
+              "error": null
+            }
+          },
+          "fields": {
+            "symbol": "VALE3.SA",
+            "instrumentType": "EQUITY",
+            "longName": "Vale S.A.",
+            "shortName": "VALE        ON      NM",
+            "exchangeName": "SAO",
+            "fullExchangeName": "São Paulo"
+          }
+        },
+        "quote": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v7/finance/quote?symbols=VALE3.SA",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        },
+        "summary": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/VALE3.SA?modules=price%2CassetProfile%2CfundProfile%2CquoteType",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"Invalid Crumb\"}}}"
+        }
+      }
+    },
+    {
+      "ticker": "HGLG11",
+      "endpoints": {
+        "chart": {
+          "status": 200,
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/HGLG11.SA?range=5d&interval=1d",
+          "response": {
+            "chart": {
+              "result": [
+                {
+                  "meta": {
+                    "currency": "BRL",
+                    "symbol": "HGLG11.SA",
+                    "exchangeName": "SAO",
+                    "fullExchangeName": "São Paulo",
+                    "instrumentType": "EQUITY",
+                    "firstTradeDate": 1299070800,
+                    "regularMarketTime": 1793912580,
+                    "hasPrePostMarketData": false,
+                    "gmtoffset": -10800,
+                    "timezone": "BRT",
+                    "exchangeTimezoneName": "America/Sao_Paulo",
+                    "regularMarketPrice": 146.85,
+                    "regularMarketChangePercent": 1.241,
+                    "fulldayPrice": 146.85,
+                    "fulldayChange": 1.8,
+                    "fulldayChangePercent": 1.241,
+                    "fiftyTwoWeekHigh": 161.99,
+                    "fiftyTwoWeekLow": 0.0,
+                    "regularMarketDayHigh": 0.0,
+                    "regularMarketDayLow": 0.0,
+                    "regularMarketVolume": 0,
+                    "longName": "Cshg Logistica - Fundo De Investimento Imobiliario",
+                    "shortName": "FII HGLG PAXCI",
+                    "chartPreviousClose": 147.58,
+                    "priceHint": 2,
+                    "currentTradingPeriod": {
+                      "pre": {
+                        "timezone": "BRT",
+                        "end": 1793883600,
+                        "start": 1793882700,
+                        "gmtoffset": -10800
+                      },
+                      "regular": {
+                        "timezone": "BRT",
+                        "end": 1793908800,
+                        "start": 1793883600,
+                        "gmtoffset": -10800
+                      },
+                      "post": {
+                        "timezone": "BRT",
+                        "end": 1793912400,
+                        "start": 1793908800,
+                        "gmtoffset": -10800
+                      }
+                    },
+                    "dataGranularity": "1d",
+                    "range": "5d",
+                    "validRanges": [
+                      "1d",
+                      "5d",
+                      "1mo",
+                      "3mo",
+                      "6mo",
+                      "1y",
+                      "2y",
+                      "5y",
+                      "10y",
+                      "ytd",
+                      "max"
+                    ]
+                  }
+                }
+              ],
+              "error": null
+            }
+          },
+          "fields": {
+            "symbol": "HGLG11.SA",
+            "instrumentType": "EQUITY",
+            "longName": "Cshg Logistica - Fundo De Investimento Imobiliario",
+            "shortName": "FII HGLG PAXCI",
+            "exchangeName": "SAO",
+            "fullExchangeName": "São Paulo"
+          }
+        },
+        "quote": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v7/finance/quote?symbols=HGLG11.SA",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        },
+        "summary": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/HGLG11.SA?modules=price%2CassetProfile%2CfundProfile%2CquoteType",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"Invalid Crumb\"}}}"
+        }
+      }
+    },
+    {
+      "ticker": "RBHG11",
+      "endpoints": {
+        "chart": {
+          "status": 200,
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/RBHG11.SA?range=5d&interval=1d",
+          "response": {
+            "chart": {
+              "result": [
+                {
+                  "meta": {
+                    "currency": "BRL",
+                    "symbol": "RBHG11.SA",
+                    "exchangeName": "SAO",
+                    "fullExchangeName": "São Paulo",
+                    "instrumentType": "EQUITY",
+                    "firstTradeDate": 1706706000,
+                    "regularMarketTime": 1793912096,
+                    "hasPrePostMarketData": false,
+                    "gmtoffset": -10800,
+                    "timezone": "BRT",
+                    "exchangeTimezoneName": "America/Sao_Paulo",
+                    "regularMarketPrice": 57.98,
+                    "regularMarketChangePercent": 8.679,
+                    "fulldayPrice": 57.98,
+                    "fulldayChange": 4.63,
+                    "fulldayChangePercent": 8.679,
+                    "fiftyTwoWeekHigh": 74.65,
+                    "fiftyTwoWeekLow": 0.0,
+                    "regularMarketDayHigh": 0.0,
+                    "regularMarketDayLow": 0.0,
+                    "regularMarketVolume": 0,
+                    "longName": "Rio Bravo Credito Imobiliario IV Fundo De Investimento Imobiliario - FII",
+                    "shortName": "FII RBCRI IVCI",
+                    "chartPreviousClose": 55.36,
+                    "priceHint": 2,
+                    "currentTradingPeriod": {
+                      "pre": {
+                        "timezone": "BRT",
+                        "end": 1793883600,
+                        "start": 1793882700,
+                        "gmtoffset": -10800
+                      },
+                      "regular": {
+                        "timezone": "BRT",
+                        "end": 1793908800,
+                        "start": 1793883600,
+                        "gmtoffset": -10800
+                      },
+                      "post": {
+                        "timezone": "BRT",
+                        "end": 1793912400,
+                        "start": 1793908800,
+                        "gmtoffset": -10800
+                      }
+                    },
+                    "dataGranularity": "1d",
+                    "range": "5d",
+                    "validRanges": [
+                      "1d",
+                      "5d",
+                      "1mo",
+                      "3mo",
+                      "6mo",
+                      "1y",
+                      "2y",
+                      "5y",
+                      "ytd",
+                      "max"
+                    ]
+                  }
+                }
+              ],
+              "error": null
+            }
+          },
+          "fields": {
+            "symbol": "RBHG11.SA",
+            "instrumentType": "EQUITY",
+            "longName": "Rio Bravo Credito Imobiliario IV Fundo De Investimento Imobiliario - FII",
+            "shortName": "FII RBCRI IVCI",
+            "exchangeName": "SAO",
+            "fullExchangeName": "São Paulo"
+          }
+        },
+        "quote": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v7/finance/quote?symbols=RBHG11.SA",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        },
+        "summary": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/RBHG11.SA?modules=price%2CassetProfile%2CfundProfile%2CquoteType",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"Invalid Crumb\"}}}"
+        }
+      }
+    },
+    {
+      "ticker": "BOVA11",
+      "endpoints": {
+        "chart": {
+          "status": 200,
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/BOVA11.SA?range=5d&interval=1d",
+          "response": {
+            "chart": {
+              "result": [
+                {
+                  "meta": {
+                    "currency": "BRL",
+                    "symbol": "BOVA11.SA",
+                    "exchangeName": "SAO",
+                    "fullExchangeName": "São Paulo",
+                    "instrumentType": "EQUITY",
+                    "firstTradeDate": 1227873600,
+                    "regularMarketTime": 1793928739,
+                    "hasPrePostMarketData": false,
+                    "gmtoffset": -10800,
+                    "timezone": "BRT",
+                    "exchangeTimezoneName": "America/Sao_Paulo",
+                    "regularMarketPrice": 163.03,
+                    "regularMarketChangePercent": -1.086,
+                    "fulldayPrice": 163.03,
+                    "fulldayChange": -1.79,
+                    "fulldayChangePercent": -1.086,
+                    "fiftyTwoWeekHigh": 207.0,
+                    "fiftyTwoWeekLow": 0.0,
+                    "regularMarketDayHigh": 0.0,
+                    "regularMarketDayLow": 0.0,
+                    "regularMarketVolume": 0,
+                    "longName": "ISHARES IBOVESPA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+                    "shortName": "ISHARES BOVACI  ATZ",
+                    "chartPreviousClose": 168.47,
+                    "priceHint": 2,
+                    "currentTradingPeriod": {
+                      "pre": {
+                        "timezone": "BRT",
+                        "end": 1793883600,
+                        "start": 1793882700,
+                        "gmtoffset": -10800
+                      },
+                      "regular": {
+                        "timezone": "BRT",
+                        "end": 1793908800,
+                        "start": 1793883600,
+                        "gmtoffset": -10800
+                      },
+                      "post": {
+                        "timezone": "BRT",
+                        "end": 1793912400,
+                        "start": 1793908800,
+                        "gmtoffset": -10800
+                      }
+                    },
+                    "dataGranularity": "1d",
+                    "range": "5d",
+                    "validRanges": [
+                      "1d",
+                      "5d",
+                      "1mo",
+                      "3mo",
+                      "6mo",
+                      "1y",
+                      "2y",
+                      "5y",
+                      "10y",
+                      "ytd",
+                      "max"
+                    ]
+                  }
+                }
+              ],
+              "error": null
+            }
+          },
+          "fields": {
+            "symbol": "BOVA11.SA",
+            "instrumentType": "EQUITY",
+            "longName": "ISHARES IBOVESPA CLASSE DE ÍNDICE - RESPONSABILIDADE LIMITADA",
+            "shortName": "ISHARES BOVACI  ATZ",
+            "exchangeName": "SAO",
+            "fullExchangeName": "São Paulo"
+          }
+        },
+        "quote": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v7/finance/quote?symbols=BOVA11.SA",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        },
+        "summary": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/BOVA11.SA?modules=price%2CassetProfile%2CfundProfile%2CquoteType",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"Invalid Crumb\"}}}"
+        }
+      }
+    },
+    {
+      "ticker": "IVVB11",
+      "endpoints": {
+        "chart": {
+          "status": 200,
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/IVVB11.SA?range=5d&interval=1d",
+          "response": {
+            "chart": {
+              "result": [
+                {
+                  "meta": {
+                    "currency": "BRL",
+                    "symbol": "IVVB11.SA",
+                    "exchangeName": "SAO",
+                    "fullExchangeName": "São Paulo",
+                    "instrumentType": "EQUITY",
+                    "firstTradeDate": 1398776400,
+                    "regularMarketTime": 1793913360,
+                    "hasPrePostMarketData": false,
+                    "gmtoffset": -10800,
+                    "timezone": "BRT",
+                    "exchangeTimezoneName": "America/Sao_Paulo",
+                    "regularMarketPrice": 455.7,
+                    "regularMarketChangePercent": -3.838,
+                    "fulldayPrice": 455.7,
+                    "fulldayChange": -18.19,
+                    "fulldayChangePercent": -3.838,
+                    "fiftyTwoWeekHigh": 479.85,
+                    "fiftyTwoWeekLow": 0.0,
+                    "regularMarketDayHigh": 0.0,
+                    "regularMarketDayLow": 0.0,
+                    "regularMarketVolume": 0,
+                    "longName": "ISHARES S&P 500 CLASSE DE ÍNDICE EM COTAS DE CLASSES DE ÍNDICE IE - RESPONSABILIDADE LIMITADA",
+                    "shortName": "ISHARE SP500CI",
+                    "chartPreviousClose": 467.45,
+                    "priceHint": 2,
+                    "currentTradingPeriod": {
+                      "pre": {
+                        "timezone": "BRT",
+                        "end": 1793883600,
+                        "start": 1793882700,
+                        "gmtoffset": -10800
+                      },
+                      "regular": {
+                        "timezone": "BRT",
+                        "end": 1793908800,
+                        "start": 1793883600,
+                        "gmtoffset": -10800
+                      },
+                      "post": {
+                        "timezone": "BRT",
+                        "end": 1793912400,
+                        "start": 1793908800,
+                        "gmtoffset": -10800
+                      }
+                    },
+                    "dataGranularity": "1d",
+                    "range": "5d",
+                    "validRanges": [
+                      "1d",
+                      "5d",
+                      "1mo",
+                      "3mo",
+                      "6mo",
+                      "1y",
+                      "2y",
+                      "5y",
+                      "10y",
+                      "ytd",
+                      "max"
+                    ]
+                  }
+                }
+              ],
+              "error": null
+            }
+          },
+          "fields": {
+            "symbol": "IVVB11.SA",
+            "instrumentType": "EQUITY",
+            "longName": "ISHARES S&P 500 CLASSE DE ÍNDICE EM COTAS DE CLASSES DE ÍNDICE IE - RESPONSABILIDADE LIMITADA",
+            "shortName": "ISHARE SP500CI",
+            "exchangeName": "SAO",
+            "fullExchangeName": "São Paulo"
+          }
+        },
+        "quote": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v7/finance/quote?symbols=IVVB11.SA",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        },
+        "summary": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/IVVB11.SA?modules=price%2CassetProfile%2CfundProfile%2CquoteType",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"Invalid Crumb\"}}}"
+        }
+      }
+    },
+    {
+      "ticker": "AAPL34",
+      "endpoints": {
+        "chart": {
+          "status": 200,
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL34.SA?range=5d&interval=1d",
+          "response": {
+            "chart": {
+              "result": [
+                {
+                  "meta": {
+                    "currency": "BRL",
+                    "symbol": "AAPL34.SA",
+                    "exchangeName": "SAO",
+                    "fullExchangeName": "São Paulo",
+                    "instrumentType": "EQUITY",
+                    "firstTradeDate": 1329912000,
+                    "regularMarketTime": 1793928734,
+                    "hasPrePostMarketData": false,
+                    "gmtoffset": -10800,
+                    "timezone": "BRT",
+                    "exchangeTimezoneName": "America/Sao_Paulo",
+                    "regularMarketPrice": 94.72,
+                    "regularMarketChangePercent": -1.814,
+                    "fulldayPrice": 94.72,
+                    "fulldayChange": -1.75,
+                    "fulldayChangePercent": -1.814,
+                    "fiftyTwoWeekHigh": 97.17,
+                    "fiftyTwoWeekLow": 0.0,
+                    "regularMarketDayHigh": 0.0,
+                    "regularMarketDayLow": 0.0,
+                    "regularMarketVolume": 0,
+                    "longName": "Apple Inc.",
+                    "shortName": "APPLE       DRN",
+                    "chartPreviousClose": 92.0,
+                    "priceHint": 2,
+                    "currentTradingPeriod": {
+                      "pre": {
+                        "timezone": "BRT",
+                        "end": 1793883600,
+                        "start": 1793882700,
+                        "gmtoffset": -10800
+                      },
+                      "regular": {
+                        "timezone": "BRT",
+                        "end": 1793908800,
+                        "start": 1793883600,
+                        "gmtoffset": -10800
+                      },
+                      "post": {
+                        "timezone": "BRT",
+                        "end": 1793912400,
+                        "start": 1793908800,
+                        "gmtoffset": -10800
+                      }
+                    },
+                    "dataGranularity": "1d",
+                    "range": "5d",
+                    "validRanges": [
+                      "1d",
+                      "5d",
+                      "1mo",
+                      "3mo",
+                      "6mo",
+                      "1y",
+                      "2y",
+                      "5y",
+                      "10y",
+                      "ytd",
+                      "max"
+                    ]
+                  }
+                }
+              ],
+              "error": null
+            }
+          },
+          "fields": {
+            "symbol": "AAPL34.SA",
+            "instrumentType": "EQUITY",
+            "longName": "Apple Inc.",
+            "shortName": "APPLE       DRN",
+            "exchangeName": "SAO",
+            "fullExchangeName": "São Paulo"
+          }
+        },
+        "quote": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v7/finance/quote?symbols=AAPL34.SA",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        },
+        "summary": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/AAPL34.SA?modules=price%2CassetProfile%2CfundProfile%2CquoteType",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"Invalid Crumb\"}}}"
+        }
+      }
+    },
+    {
+      "ticker": "MSFT34",
+      "endpoints": {
+        "chart": {
+          "status": 200,
+          "url": "https://query1.finance.yahoo.com/v8/finance/chart/MSFT34.SA?range=5d&interval=1d",
+          "response": {
+            "chart": {
+              "result": [
+                {
+                  "meta": {
+                    "currency": "BRL",
+                    "symbol": "MSFT34.SA",
+                    "exchangeName": "SAO",
+                    "fullExchangeName": "São Paulo",
+                    "instrumentType": "EQUITY",
+                    "firstTradeDate": 1291896000,
+                    "regularMarketTime": 1793912760,
+                    "hasPrePostMarketData": false,
+                    "gmtoffset": -10800,
+                    "timezone": "BRT",
+                    "exchangeTimezoneName": "America/Sao_Paulo",
+                    "regularMarketPrice": 122.8,
+                    "regularMarketChangePercent": -2.656,
+                    "fulldayPrice": 122.8,
+                    "fulldayChange": -3.35,
+                    "fulldayChangePercent": -2.656,
+                    "fiftyTwoWeekHigh": 127.16,
+                    "fiftyTwoWeekLow": 0.0,
+                    "regularMarketDayHigh": 0.0,
+                    "regularMarketDayLow": 0.0,
+                    "regularMarketVolume": 0,
+                    "longName": "Microsoft Corporation",
+                    "shortName": "MICROSOFT   DRN",
+                    "chartPreviousClose": 122.51,
+                    "priceHint": 2,
+                    "currentTradingPeriod": {
+                      "pre": {
+                        "timezone": "BRT",
+                        "start": 1793882700,
+                        "end": 1793883600,
+                        "gmtoffset": -10800
+                      },
+                      "regular": {
+                        "timezone": "BRT",
+                        "start": 1793883600,
+                        "end": 1793908800,
+                        "gmtoffset": -10800
+                      },
+                      "post": {
+                        "timezone": "BRT",
+                        "start": 1793908800,
+                        "end": 1793912400,
+                        "gmtoffset": -10800
+                      }
+                    },
+                    "dataGranularity": "1d",
+                    "range": "5d",
+                    "validRanges": [
+                      "1d",
+                      "5d",
+                      "1mo",
+                      "3mo",
+                      "6mo",
+                      "1y",
+                      "2y",
+                      "5y",
+                      "10y",
+                      "ytd",
+                      "max"
+                    ]
+                  }
+                }
+              ],
+              "error": null
+            }
+          },
+          "fields": {
+            "symbol": "MSFT34.SA",
+            "instrumentType": "EQUITY",
+            "longName": "Microsoft Corporation",
+            "shortName": "MICROSOFT   DRN",
+            "exchangeName": "SAO",
+            "fullExchangeName": "São Paulo"
+          }
+        },
+        "quote": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v7/finance/quote?symbols=MSFT34.SA",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        },
+        "summary": {
+          "status": 401,
+          "url": "https://query1.finance.yahoo.com/v10/finance/quoteSummary/MSFT34.SA?modules=price%2CassetProfile%2CfundProfile%2CquoteType",
+          "error": "{\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"Invalid Crumb\"}}}"
+        }
+      }
+    }
+  ]
+}

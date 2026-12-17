@@ -1,0 +1,33 @@
+# Instale uma vez com `uvx pre-commit install` (ou `pip install pre-commit`).
+# Os hooks rodam só no que está sendo commitado; a CI roda tudo.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-format
+        files: ^backend/
+      - id: ruff-check
+        files: ^backend/
+        args: [--fix]
+
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier (frontend)
+        entry: frontend/node_modules/.bin/prettier --write
+        language: system
+        files: ^frontend/.*\.(ts|tsx)$
+        exclude: ^frontend/lib/api-types\.gen\.ts$
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+        exclude: \.(parquet|lock)$
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: \.(parquet|lock)$
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=25000]
+        exclude: ^backend/public_data/

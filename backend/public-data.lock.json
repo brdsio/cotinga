@@ -1,0 +1,10 @@
+{
+  "release": "dados-1.0.0",
+  "packages": {
+    "b3_history": "34e8400b04c10c088b73b3d92bc8fd7d76d9de2b76f2bb07bc04305a869d03fc",
+    "cvm": "96fbfc7166d670c1b40cc6d78424ae881e54971a6c7689ad3bdce0778f69b785",
+    "cvm_funds": "67c3663ad7962639fc7b38d5a87efd642f8253b959f1fce0d8445b2aa95744e6",
+    "bcb_ifdata": "cbeb57ccda14fa14008bb56aff6a2b88e66e7a0118860ff521d1a53682425d9a",
+    "corporate_debt": "b0d82fb1b34bf1144d2048c4a2909c5210295ccbfc32e351f36912800cc8757a"
+  }
+}

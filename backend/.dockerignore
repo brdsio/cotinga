@@ -1,0 +1,12 @@
+# Nada de chave, banco ou cache local na imagem.
+.env
+.env.*
+data/
+public_data/
+*.db
+*.db-*
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+tests/

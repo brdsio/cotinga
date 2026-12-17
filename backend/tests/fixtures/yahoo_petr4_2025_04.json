@@ -1,0 +1,17 @@
+{
+  "chart": {
+    "result": [{
+      "meta": {
+        "currency": "BRL",
+        "symbol": "PETR4.SA",
+        "exchangeName": "SAO",
+        "exchangeTimezoneName": "America/Sao_Paulo",
+        "dataGranularity": "1d"
+      },
+      "timestamp": [1744635600, 1744722000, 1744808400, 1744894800],
+      "indicators": {"quote": [{"close": [31.729999542236328, null, 31.0, 30.850000381469727]}]},
+      "events": {"dividends": {"1744894800": {"amount": 0.74813, "date": 1744894800}}}
+    }],
+    "error": null
+  }
+}
