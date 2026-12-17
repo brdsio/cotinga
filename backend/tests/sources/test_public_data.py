@@ -79,7 +79,7 @@ def test_fund_quotes_are_packaged_once_cvm_stops_rebuilding_the_month(tmp_path):
 def test_packages_install_into_the_backend_public_data_folder():
     from app.sources.public_data import PUBLIC_DATA
 
-    assert PUBLIC_DATA == data_packages.LOCK.parent / "public_data"
+    assert data_packages.LOCK.parent / "public_data" == PUBLIC_DATA
     assert PUBLIC_DATA.parent.name == "backend"
 
 
