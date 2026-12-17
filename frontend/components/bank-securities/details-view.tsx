@@ -9,7 +9,6 @@ import {
   focusBank,
   type BankHolding,
 } from "@/components/bank-securities/movement-form"
-import { cnpjRoot } from "@/components/bank-securities/issuer-picker"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -25,7 +24,6 @@ import {
 } from "@/components/investments/instrument-details"
 import type {
   BankSecurityDetails,
-  BankIssuer,
   BankMovement,
   BankTitle,
   PortfolioOverview,
@@ -38,45 +36,6 @@ import { movementNames } from "@/lib/bank-securities/format"
 import { BankSummary } from "@/components/bank-securities/summary"
 import { LotsTable } from "@/components/bank-securities/lots-table"
 import { BankTimeline } from "@/components/bank-securities/timeline"
-
-/** "conglomerado Itaú Unibanco (C0080099)", or the institution alone. */
-function groupText(issuer: BankIssuer) {
-  if (!issuer.group || issuer.group === issuer.cnpj) return "sem conglomerado"
-  return `conglomerado ${issuer.group_name} (${issuer.group})`
-}
-
-/** "3/2025": a quarter of the registry. */
-const quarter = (period: string) =>
-  period.length === 6 ? `${Number(period.slice(4))}/${period.slice(0, 4)}` : ""
-
-/** The issuer, its conglomerate and the guarantee: what the FGC limit counts. */
-function IssuerSection({ data }: { data: BankSecurityDetails }) {
-  const issuer = data.issuer
-  const then = data.issuer_then
-  return (
-    <section className="grid min-w-0 gap-2" aria-labelledby="issuer-title">
-      <h2 id="issuer-title" className="text-lg font-medium">
-        Emissor
-      </h2>
-      <p className="text-sm">
-        {issuer.name} · CNPJ {cnpjRoot(issuer.cnpj)}
-        {issuer.segment ? ` · ${issuer.segment}` : ""}
-      </p>
-      <p className="text-sm text-muted-foreground">
-        {issuer.period
-          ? `No cadastro do Banco Central de ${quarter(issuer.period)}: ${groupText(issuer)}${issuer.status && issuer.status !== "A" ? `, ${issuer.status_name?.toLocaleLowerCase("pt-BR")}` : ""}. `
-          : "Emissor fora do cadastro do Banco Central baixado. "}
-        {`Garantido pelo ${issuer.guarantor} até R$ 250 mil por CPF e conglomerado.`}
-      </p>
-      {then ? (
-        <p className="text-sm text-muted-foreground">
-          No cadastro de {quarter(then.period)}, o mais perto da primeira
-          aplicação, o emissor estava no {groupText(then)}.
-        </p>
-      ) : null}
-    </section>
-  )
-}
 
 export function BankSecurityDetailsView({
   initial,
@@ -255,7 +214,6 @@ export function BankSecurityDetailsView({
                 </p>
               </section>
             ) : null}
-            <IssuerSection data={data} />
             <section
               className="grid min-w-0 gap-4"
               aria-labelledby="history-title"

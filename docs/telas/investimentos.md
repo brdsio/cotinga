@@ -48,7 +48,7 @@ O resultado mostra, ao passar o mouse ou focar, quanto é valorização e quanto
 
 | Grupo | Opções |
 | --- | --- |
-| Bolsa | Importar notas de corretagem; Operação na bolsa |
+| Bolsa | Operação na bolsa; Importar notas de corretagem |
 | Fundos | Fundo de investimento |
 | Previdência | PGBL e VGBL |
 | Renda fixa | Tesouro Direto; emissões bancárias; Debênture; CRI e CRA |
