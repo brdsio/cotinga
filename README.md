@@ -54,3 +54,4 @@ instalações locais e clientes configurados por JSON.
 | Saber de onde vêm os preços | [Dados de mercado](docs/dados-de-mercado.md) |
 | Entender o código | [Arquitetura](docs/arquitetura.md), [backend](backend/README.md), [frontend](frontend/README.md), [interface](docs/interface.md) |
 | Contribuir | [Como contribuir](CONTRIBUTING.md), [regras](AGENTS.md), [segurança](SECURITY.md) |
+| Consultar as condições de uso e o tratamento de dados | [Termos de Uso](docs/termos.md) e [Política de Privacidade](docs/privacidade.md) |
