@@ -1,9 +1,63 @@
 # Cotinga
 
-Aplicativo de código aberto para acompanhar investimentos pessoais no
-Brasil. Você registra as operações; o Cotinga busca preços e proventos em
-fontes públicas e calcula posição, rentabilidade e imposto de renda. Tudo
-fica num banco criptografado na sua máquina.
+**Acompanhe a construção do seu patrimônio.** Veja quanto você aplicou,
+quanto sua carteira vale hoje e quanto cada investimento rendeu.
+
+O Cotinga é um aplicativo de código aberto para quem investe no Brasil.
+Você registra as operações ou importa notas de corretagem da bolsa.
+O Cotinga busca preços e proventos em fontes públicas e guarda seus dados
+em um banco criptografado na sua máquina.
+
+[Site](https://usecotinga.com) · [Instalação](#rodar-com-docker) · [Como a cota é calculada](docs/telas/evolucao.md) · [Documentação](#documentação)
+
+<img width="1506" height="803" alt="Evolução do patrimônio e dos aportes líquidos desde a primeira aplicação" src="https://github.com/user-attachments/assets/d9eb11bc-f5a2-4fc9-b5b1-c207710f84d2" />
+
+## Quanto veio dos aportes e quanto veio dos investimentos?
+
+O gráfico de patrimônio acompanha duas linhas desde a primeira aplicação.
+Uma mostra o valor da carteira e a outra, os aportes líquidos. A diferença
+entre elas é o ganho ou a perda acumulada em reais. Se você reinvestir um
+dividendo, o Cotinga reconhece que esse dinheiro veio da própria carteira.
+
+## Quanto a carteira rendeu?
+
+Um aporte aumenta o patrimônio. Por si só, ele deixa a cota inalterada.
+O Cotinga calcula a rentabilidade antes do IR pela variação diária da cota,
+com retorno ponderado pelo tempo. Os proventos de ações entram na data ex,
+quando a ação passa a ser negociada sem direito ao pagamento.
+
+Compare os retornos mensais com CDI, IPCA, Ibovespa, IFIX e outros índices.
+Para avaliar o risco, consulte o drawdown, a volatilidade e o índice de Sharpe.
+Na visão consolidada, o Cotinga calcula uma única cota a partir dos fluxos
+e das posições de todos os portfólios.
+
+[Consulte a metodologia](docs/telas/evolucao.md) · [Veja o cálculo no código](backend/app/core/time_weighted.py)
+
+## Quanto cada investimento já rendeu?
+
+A cota de um FII pode estar abaixo do preço de compra e, ainda assim, os
+rendimentos acumulados podem ter compensado a queda. Nos
+[detalhes do investimento](docs/telas/investimentos.md), confira a rentabilidade
+e veja quanto do resultado veio da variação do preço e quanto veio de proventos.
+
+- **Evolução financeira** reúne o valor da posição, o custo do que continua
+  em carteira e os proventos acumulados, quando houver.
+- **Preço e eventos** marca compras, vendas e distribuições no gráfico de
+  preços sem ajuste por proventos.
+- **Histórico** reúne as operações e os eventos desde a primeira compra.
+  Na bolsa, você pode abrir o documento de origem de cada provento.
+
+Mesmo depois da última venda, o resultado fica disponível em **Encerrados**.
+
+## A carteira no dia a dia
+
+Separe os investimentos por pessoa, reúna diferentes corretoras e consulte
+o patrimônio consolidado. Veja a [alocação](docs/telas/alocacao.md) por classe
+e ativo, os [prazos de resgate](docs/telas/liquidez.md) e a
+[cobertura do FGC](docs/telas/garantias.md). Acompanhe a
+[apuração mensal do DARF e a declaração anual](docs/telas/imposto-de-renda.md).
+
+### Investimentos disponíveis
 
 | Classe | O que cobre |
 |---|---|
@@ -13,10 +67,20 @@ fica num banco criptografado na sua máquina.
 | [Títulos bancários](docs/classes/titulos-bancarios.md) | CDB, RDB, LC, LCI, LCA e LCD |
 | [Crédito privado](docs/classes/credito-privado.md) | Debêntures, CRI e CRA |
 
-O código é distribuído sob a [GNU AGPL v3.0](LICENSE): quem oferecer uma
-versão modificada como serviço precisa publicar o código dela.
+## Por que criei o Cotinga
 
-<img width="1506" height="803" alt="evolucao" src="https://github.com/user-attachments/assets/d9eb11bc-f5a2-4fc9-b5b1-c207710f84d2" />
+Criei o Cotinga para acompanhar meus próprios investimentos. Gosto de ver,
+no mesmo gráfico, o dinheiro que fui aplicando ao longo dos anos e o
+patrimônio que construí. Depois, acompanho a cota da carteira como faria
+com a de um fundo.
+
+Quando abro uma ação ou um fundo imobiliário, gosto de voltar à primeira
+compra e ver quanto recebi em dividendos ou rendimentos desde então.
+É assim que gosto de olhar para meus investimentos. Foi essa sequência
+que guiou a organização das telas e a escolha dos gráficos.
+
+Abri o código para que outras pessoas possam usar, estudar e adaptar o
+Cotinga. O projeto é distribuído sob a [GNU AGPL v3.0](LICENSE).
 
 ## Rodar com Docker
 
@@ -40,6 +104,8 @@ conexão. Você pode usar este pedido:
 > Leia `docs/mcp.md` e configure o servidor MCP do Cotinga neste assistente.
 > Use a instalação do Cotinga que já está rodando e confirme que as
 > ferramentas do servidor aparecem.
+
+Os dados que o assistente consulta são enviados ao provedor do modelo.
 
 O [guia do MCP](docs/mcp.md#configurar) tem a configuração para Docker,
 instalações locais e clientes configurados por JSON.
