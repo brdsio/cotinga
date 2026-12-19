@@ -25,8 +25,11 @@ import re
 from datetime import date
 from decimal import Decimal
 
-from sqlmodel import Session
+from sqlalchemy.dialects.sqlite import insert
+from sqlmodel import Session, select, update
 
+from ..bank_securities.ledger import BankTerms, short_issuer
+from ..bank_securities.services import group_of as bank_group_of
 from ..bank_securities.services import terms_of as bank_terms_of
 from ..core.decimals import financial_precision
 from ..corporate_debt.services import debenture_of, kind_of, securitized_of
@@ -35,7 +38,7 @@ from ..funds.services import entry_of as fund_entry_of
 from ..government_bonds.services import entry_of as bond_entry_of
 from ..investments.positions import positions_for_user
 from ..market.listed_funds import FIXED_INCOME_ETF, listed_fund
-from ..models import Instrument
+from ..models import AllocationPreference, Instrument, Movement
 from ..schemas import (
     AllocationClass,
     AllocationClassResponse,
@@ -145,8 +148,11 @@ def _securitized_indexer(instrument: Instrument) -> AllocationClass | None:
     return "inflation" if "igp" in normalize(entry.rate_text or "") else None
 
 
-def classify(db: Session, position: PositionResponse) -> tuple[AllocationClass, str, bool]:
+def classify(db: Session, position: PositionResponse, terms: BankTerms | None) -> tuple[AllocationClass, str, bool]:
     """(class, detail, presumed) of an open position."""
+    if terms is not None:
+        key = INDEXERS.get(terms.indexer)
+        return key or "post", terms.product, key is None
     instrument = db.get(Instrument, position.instrument_id)
     if position.asset_class == "equity":
         if instrument.instrument_type == "ETF":
@@ -160,10 +166,6 @@ def classify(db: Session, position: PositionResponse) -> tuple[AllocationClass, 
     if position.asset_class == "government_bond":
         family = bond_entry_of(instrument).family
         return INDEXERS.get(family.indexer, "post"), f"Tesouro {family.label}", False
-    if position.asset_class == "private_credit":
-        terms = bank_terms_of(instrument)
-        key = INDEXERS.get(terms.indexer)
-        return key or "post", terms.product, key is None
     if kind_of(instrument) == "debenture":
         key = DEBENTURE_INDEXES.get((debenture_of(instrument).index or "").upper())
         return key or "post", "Debênture", key is None
@@ -171,32 +173,118 @@ def classify(db: Session, position: PositionResponse) -> tuple[AllocationClass, 
     return key or "post", instrument.instrument_type or "Certificado de recebíveis", key is None
 
 
+def set_allocation_class(
+    db: Session,
+    user_id: int,
+    instrument_id: int,
+    key: AllocationClass | None,
+    version: int,
+    additional_versions: dict[int, int] | None = None,
+) -> None:
+    versions = {**(additional_versions or {}), instrument_id: version}
+    owned = select(Movement.instrument_id).where(Movement.user_id == user_id)
+    instruments = db.exec(select(Instrument).where(Instrument.id.in_(versions.keys()), Instrument.id.in_(owned))).all()
+    if len(instruments) != len(versions):
+        raise LookupError("Investimento não encontrado.")
+    if additional_versions and (instrument_id in additional_versions or len({_cdb_group(i) for i in instruments}) != 1):
+        raise ValueError("Escolha CDBs do mesmo emissor e indexador.")
+    for target, expected in versions.items():
+        _write_preference(db, user_id, target, key, expected)
+    db.commit()
+
+
+def _cdb_group(instrument: Instrument) -> str:
+    if instrument.asset_class != "private_credit":
+        raise LookupError("CDB não encontrado.")
+    terms = bank_terms_of(instrument)
+    if terms.product != "CDB":
+        raise LookupError("CDB não encontrado.")
+    return bank_group_of(terms)[0]
+
+
+def _write_preference(db: Session, user_id: int, instrument_id: int, key: AllocationClass | None, version: int) -> None:
+    model = AllocationPreference
+    if version == 0:
+        statement = (
+            insert(model)
+            .values(user_id=user_id, instrument_id=instrument_id, allocation_class=key, version=1)
+            .on_conflict_do_nothing()
+        )
+    else:
+        statement = (
+            update(model)
+            .where(model.user_id == user_id, model.instrument_id == instrument_id, model.version == version)
+            .values(allocation_class=key, version=version + 1)
+        )
+    if db.execute(statement).rowcount != 1:
+        db.rollback()
+        raise ValueError("A classe mudou. Atualize a página e tente novamente.")
+
+
+def _combine_cdbs(entries: list[tuple[AllocationItemResponse, BankTerms]]) -> AllocationItemResponse:
+    first, terms = entries[0]
+    if len(entries) == 1:
+        return first.model_copy(update={"name": f"CDB {short_issuer(terms.issuer_name)} · {terms.maturity:%m/%Y}"})
+    multiple = len({bank.maturity for _, bank in entries}) > 1
+    maturity = "Múltiplos Vencimentos" if multiple else f"Vencimento em {terms.maturity:%d/%m/%Y}"
+    return first.model_copy(
+        update={
+            "name": f"CDB {short_issuer(terms.issuer_name)} · {maturity}",
+            "multiple_maturities": multiple,
+            "value": sum((item.value for item, _ in entries), ZERO),
+            "additional_versions": {item.instrument_id: item.version for item, _ in entries[1:]},
+            "manual": any(item.manual for item, _ in entries),
+            "presumed": any(item.presumed for item, _ in entries),
+            "mixed_automatic_classes": len({item.automatic_class for item, _ in entries}) > 1,
+        }
+    )
+
+
 @financial_precision()
 def allocation_report(
     db: Session, user_id: int, portfolio_id: int | None, today: date | None = None
 ) -> AllocationResponse:
     today = today or date.today()
+    preferences = {
+        row.instrument_id: row
+        for row in db.exec(select(AllocationPreference).where(AllocationPreference.user_id == user_id))
+    }
     items: list[AllocationItemResponse] = []
+    cdbs: dict[tuple[AllocationClass, str], list[tuple[AllocationItemResponse, BankTerms]]] = {}
     for position in positions_for_user(db, user_id, portfolio_id):
         value = value_of(position)
         # A short sale is a debt, not an allocation.
         if position.quantity <= 0 or value <= 0:
             continue
-        key, detail, presumed = classify(db, position)
-        items.append(
-            AllocationItemResponse(
-                instrument_id=position.instrument_id,
-                # As the investments list names it.
-                name=position.ticker,
-                asset_class=position.asset_class,
-                product=position.product,
-                group=GROUP_OF[key],
-                allocation_class=key,
-                detail=detail,
-                presumed=presumed,
-                value=value,
-            )
+        terms = (
+            bank_terms_of(db.get(Instrument, position.instrument_id))
+            if position.asset_class == "private_credit"
+            else None
         )
+        automatic, detail, presumed = classify(db, position, terms)
+        preference = preferences.get(position.instrument_id)
+        override = preference.allocation_class if preference else None
+        key = override or automatic
+        item = AllocationItemResponse(
+            instrument_id=position.instrument_id,
+            # As the investments list names it.
+            name=position.ticker,
+            asset_class=position.asset_class,
+            product=position.product,
+            group=GROUP_OF[key],
+            allocation_class=key,
+            detail=detail,
+            automatic_class=automatic,
+            manual=override is not None,
+            version=preference.version if preference else 0,
+            presumed=presumed and override is None,
+            value=value,
+        )
+        if terms is not None and terms.product == "CDB":
+            cdbs.setdefault((key, bank_group_of(terms)[0]), []).append((item, terms))
+        else:
+            items.append(item)
+    items.extend(_combine_cdbs(entries) for entries in cdbs.values())
     items.sort(key=lambda item: (-item.value, item.name))
     totals = {key: sum((item.value for item in items if item.allocation_class == key), ZERO) for key in GROUP_OF}
     groups = [

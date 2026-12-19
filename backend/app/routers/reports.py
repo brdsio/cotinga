@@ -10,10 +10,10 @@ from typing import Literal
 from fastapi import APIRouter, HTTPException, Query, Response
 
 from ..core.errors import ResourceNotFoundError
-from ..dependencies import AppRuntime, Authenticated, DatabaseSession
+from ..dependencies import AppRuntime, Authenticated, CsrfProtected, DatabaseSession, TrustedOrigin
 from ..investments import evolution
 from ..market import benchmarks
-from ..reports.allocation import allocation_report
+from ..reports.allocation import allocation_report, set_allocation_class
 from ..reports.guarantees import guarantees_report
 from ..reports.income_tax import PortfolioNotFound, income_tax_report
 from ..reports.liquidity import liquidity_report
@@ -27,6 +27,7 @@ from ..schemas import (
     IncomeTaxResponse,
     LiquidityResponse,
 )
+from ..schemas.reports import AllocationPreferenceRequest
 
 router = APIRouter(tags=["reports"])
 
@@ -73,6 +74,21 @@ def liquidity(db: DatabaseSession, auth: Authenticated, portfolio_id: int | None
         return liquidity_report(db, auth.user.id, portfolio_id)
     except ResourceNotFoundError as exc:
         raise HTTPException(404, str(exc)) from exc
+
+
+@router.put("/api/allocation/{instrument_id}", status_code=204)
+def change_allocation(
+    instrument_id: int, payload: AllocationPreferenceRequest, db: DatabaseSession, auth: CsrfProtected, _: TrustedOrigin
+):
+    assert auth.user.id is not None
+    try:
+        set_allocation_class(
+            db, auth.user.id, instrument_id, payload.allocation_class, payload.version, payload.additional_versions
+        )
+    except LookupError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
 
 
 @router.get("/api/allocation", response_model=AllocationResponse)

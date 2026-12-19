@@ -109,6 +109,14 @@ class UserSession(SQLModel, table=True):
     created_at: datetime = Field(default_factory=utc_now, sa_column=Column(UtcDateTime(), nullable=False))
 
 
+class AllocationPreference(SQLModel, table=True):
+    __tablename__ = "allocation_preferences"
+    user_id: int = Field(foreign_key="users.id", primary_key=True, ondelete="CASCADE")
+    instrument_id: int = Field(foreign_key="instruments.id", primary_key=True, ondelete="CASCADE")
+    allocation_class: str | None = None
+    version: int
+
+
 class Instrument(SQLModel, table=True):
     __tablename__ = "instruments"
     __table_args__ = (UniqueConstraint("market", "ticker", name="uq_instrument_market_ticker"),)

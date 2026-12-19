@@ -29,6 +29,30 @@ Grupos e classes sem valor não aparecem na tela.
 
 A renda variável se divide pelo tipo de ativo. A renda fixa, pelo indexador.
 
+## CDBs do mesmo emissor
+
+Um CDB individual aparece como “CDB Alfa · 12/2029”, com o mês e o ano
+do vencimento. O nome continua abrindo os detalhes do investimento.
+
+Dentro de cada classe, a tabela soma os CDBs do mesmo emissor (CNPJ) e
+indexador. “% do CDI” e “CDI + taxa” ficam em linhas separadas. Na primeira
+linha aparecem o emissor e o vencimento comum ou, quando as datas diferem,
+“CDB Alfa · Múltiplos Vencimentos”. A segunda linha mostra “CDB” tanto para
+um título individual quanto para um grupo. A edição da classe aplica-se
+a todos os títulos da linha. A opção automática volta a classificar cada um
+pelo próprio indexador.
+
+## Alterar a classe
+
+Abra a classe e clique no lápis ao lado do investimento. Escolha uma classe
+de qualquer grupo e clique em **Salvar**. A tabela abre a classe de destino
+e indica “classe manual”. A escolha vale para o ativo em todos os portfólios
+do usuário, inclusive no relatório de alocação do MCP. O cadastro, as operações,
+os impostos e o valor da carteira permanecem iguais.
+
+Para voltar a seguir o cadastro e suas atualizações, selecione **Automática**
+e salve. A opção mostra a classe que as regras abaixo indicam.
+
 ## Como cada investimento é classificado
 
 ### Bolsa
@@ -104,13 +128,12 @@ A [liquidez](liquidez.md) usa a mesma regra de valor (`value_of`).
 
 - Um fundo conta inteiro numa classe. A tela não abre a carteira do fundo.
 - Não há alocação-alvo nem sugestão de rebalanceamento.
-- A classe não pode ser corrigida na tela.
 
 ## No código
 
 - `backend/app/reports/allocation.py`: regras, expressões dos nomes e somas.
 - `backend/app/market/listed_funds.py`: a lista ETF-RF da B3.
-- `backend/app/routers/reports.py`: `GET /api/allocation`.
+- `backend/app/routers/reports.py`: `GET /api/allocation` e `PUT /api/allocation/{instrument_id}`.
 - `backend/app/schemas/reports.py`: os grupos, as classes e a resposta.
 - `frontend/components/reports/allocation-view.tsx`: a tela e seus rótulos.
 - `frontend/lib/reports/allocation-bar.ts`: as proporções da barra.

@@ -3,7 +3,28 @@
 import { Fragment, useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronDown } from "lucide-react"
+import { api } from "@/lib/client"
+import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Label } from "@/components/ui/label"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { ChevronDown, Pencil } from "lucide-react"
 import { Money, Percent } from "@/components/shared/figure"
 import { useInvestmentNavigation } from "@/components/shell/investment-navigation"
 import { PageHeader } from "@/components/shared/page-header"
@@ -278,7 +299,144 @@ function AllocationBar({ data }: { data: Allocation }) {
 }
 
 /** "Fundo · Renda Fixa · indexador presumido": what the investment is. */
+function ClassEditor({
+  item,
+  groups,
+  onSaved,
+}: {
+  item: AllocationItem
+  groups: Allocation["groups"]
+  onSaved: (group: AllocationGroup, key: AllocationClass) => void
+}) {
+  const router = useRouter()
+  const initial = item.manual ? item.allocation_class : "auto"
+  const [open, setOpen] = useState(false)
+  const [choice, setChoice] = useState<AllocationClass | "auto">(initial)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState("")
+  const id = `allocation-${item.instrument_id}`
+  const automatic = item.mixed_automatic_classes
+    ? "Automática por título"
+    : `Automática (${CLASSES[item.automatic_class]})`
+
+  async function save() {
+    const key = choice === "auto" ? item.automatic_class : choice
+    const target = groups.find((group) =>
+      group.classes.some((entry) => entry.key === key)
+    )
+    if (!target || saving) return
+    setSaving(true)
+    setError("")
+    try {
+      await api(`/api/allocation/${item.instrument_id}`, {
+        method: "PUT",
+        body: {
+          allocation_class: choice === "auto" ? null : choice,
+          version: item.version,
+          additional_versions: item.additional_versions,
+        },
+        fallback: "Não foi possível salvar a classe.",
+      })
+      setOpen(false)
+      onSaved(target.key, key)
+      router.refresh()
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Não foi possível salvar a classe."
+      )
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        if (saving) return
+        if (next) {
+          setChoice(initial)
+          setError("")
+        }
+        setOpen(next)
+      }}
+    >
+      <DialogTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-xs"
+            className="ml-1 align-middle text-muted-foreground"
+            aria-label={`Alterar classe de ${item.name}`}
+            title="Alterar classe"
+          />
+        }
+      >
+        <Pencil />
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Alterar classe de {item.name}</DialogTitle>
+          <DialogDescription>
+            {item.additional_versions &&
+              "A mudança inclui todos os CDBs desta linha. "}
+            A escolha vale apenas para a alocação, em todos os seus portfólios.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-2">
+          <Label htmlFor={id}>Classe de alocação</Label>
+          <Select
+            value={choice}
+            disabled={saving}
+            onValueChange={(value) => {
+              if (value) setChoice(value)
+            }}
+          >
+            <SelectTrigger id={id} className="w-full">
+              <SelectValue>
+                {choice === "auto" ? automatic : CLASSES[choice]}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="auto">{automatic}</SelectItem>
+              {groups.map((group) => (
+                <SelectGroup key={group.key}>
+                  <SelectLabel>{GROUPS[group.key].label}</SelectLabel>
+                  {group.classes.map((entry) => (
+                    <SelectItem key={entry.key} value={entry.key}>
+                      {CLASSES[entry.key]}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <DialogFooter>
+          <Button
+            variant="outline"
+            disabled={saving}
+            onClick={() => setOpen(false)}
+          >
+            Cancelar
+          </Button>
+          <Button disabled={saving || choice === initial} onClick={save}>
+            {saving ? "Salvando…" : "Salvar"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
 function itemDetail(item: AllocationItem) {
+  if (item.manual) return `${item.detail} · classe manual`
   return item.presumed ? `${item.detail} · indexador presumido` : item.detail
 }
 
@@ -401,13 +559,31 @@ function AllocationTable({ data }: { data: Allocation }) {
                                   className="h-auto py-2 align-middle font-normal whitespace-normal"
                                 >
                                   <span className="ml-8 inline-block">
-                                    <Link
-                                      href={investmentPath(item, chosen)}
-                                      aria-label={`Ver detalhes de ${item.name}`}
-                                      className="rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-                                    >
-                                      {item.name}
-                                    </Link>
+                                    {item.additional_versions ? (
+                                      item.name
+                                    ) : (
+                                      <Link
+                                        href={investmentPath(item, chosen)}
+                                        aria-label={`Ver detalhes de ${item.name}`}
+                                        className="rounded-sm outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                                      >
+                                        {item.name}
+                                      </Link>
+                                    )}
+                                    <ClassEditor
+                                      item={item}
+                                      groups={data.groups}
+                                      onSaved={(group, key) => {
+                                        setClosed((current) => {
+                                          const next = new Set(current)
+                                          next.delete(group)
+                                          return next
+                                        })
+                                        setOpened((current) =>
+                                          new Set(current).add(key)
+                                        )
+                                      }}
+                                    />
                                     <span className="block text-sm text-muted-foreground">
                                       {itemDetail(item)}
                                     </span>
@@ -458,6 +634,10 @@ function Method() {
         Sobre o cálculo
       </summary>
       <ul className="mt-3 grid list-disc gap-2 pl-5 text-muted-foreground">
+        <li>
+          Uma classe escolhida manualmente tem prioridade sobre as regras
+          automáticas abaixo.
+        </li>
         <li>
           Renda variável: ações, FII, ETF e BDR pelo tipo do ativo na B3
           (Fiagro, FI-Infra e FIP-IE em “Outros na bolsa”) e os fundos de ações.
