@@ -112,6 +112,11 @@ posição, o valor investido e os proventos acumulados.
 | Cifrão em círculo | provento, cupom ou parcela |
 | Losango | evento de quantidade ou come-cotas |
 
+Ao passar sobre uma marca de provento, a dica mostra o valor por unidade
+e o total da posição. A data de pagamento só aparece quando conhecida.
+Quando há vários proventos no mesmo ponto, a dica os alinha em uma tabela,
+uma linha por distribuição.
+
 Índices de comparação podem ser ligados. Partem do primeiro preço do gráfico,
 e a tela avisa quando reinvestem proventos. O padrão é o CDI; ações e fundos
 de ações ganham o Ibovespa, e FIIs, o IFIX.

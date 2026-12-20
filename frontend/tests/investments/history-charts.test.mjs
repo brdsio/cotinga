@@ -261,3 +261,48 @@ test("distributions paid with no position stay on the chart and out of the inves
   // No notice and no total: the amount per share and its yield say it all.
   assert.doesNotMatch(html, /Sem posição|Total/)
 })
+
+test("a distribution only shows the payment line when a date is available", () => {
+  const point = { date: "2025-03-10", price: 25 }
+  const event = {
+    id: "d",
+    type: "dividend",
+    status: "received",
+    ex_date: point.date,
+    amount_per_share: "0.12345678",
+    net_amount: "12.35",
+  }
+  const render = (events) =>
+    renderToStaticMarkup(
+      createElement(InvestmentChartTooltip, {
+        point,
+        events,
+        currency: "BRL",
+        instrumentType: "STOCK",
+      })
+    )
+  assert.doesNotMatch(render([event]), /Data-ex/)
+  const dated = {
+    ...event,
+    id: "j",
+    type: "jcp",
+    payment_date: "2025-04-15",
+    withholding: "2",
+    net_amount: "10.35",
+  }
+  assert.match(
+    render([dated]),
+    /Data-ex · (pagamento|a receber em) 15\/04\/2025/
+  )
+  const grouped = render([
+    event,
+    dated,
+    { ...event, id: "other", payment_date: dated.payment_date },
+  ])
+  assert.match(grouped, /<table/)
+  assert.match(grouped, /Por ação/)
+  assert.equal((grouped.match(/0,12345678/g) ?? []).length, 3)
+  assert.match(grouped, /10,35/)
+  assert.equal(grouped.split("15/04/2025").length, 2)
+  assert.doesNotMatch(grouped, /Data-ex<|Total da posição:/)
+})
