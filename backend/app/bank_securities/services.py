@@ -442,6 +442,16 @@ def bank_available(
     )
 
 
+def _price_day(terms: BankTerms, rates: Curve, movements: list[Movement], today: date) -> date:
+    """Skip flat CDB days, keeping operations and maturity on their actual dates."""
+    if terms.product != "CDB" or terms.indexer == "ipca" or today >= terms.maturity:
+        return today
+    moved = {m.movement_date for m in movements}
+    while today not in moved and not rates.business(today):
+        today -= timedelta(days=1)
+    return today
+
+
 def _ready() -> SyncStateResponse:
     return SyncStateResponse(status="ready")
 
@@ -457,13 +467,16 @@ def bank_position(
     today = today or date.today()
     if not movements:
         return None
-    previous = ledger_module.previous_business(today)
-    state = bank_ledger(db, instrument, movements, today, days=[previous, today], rates=rates)
+    terms = terms_of(instrument)
+    if rates is None:
+        rates = curve(db, min(m.movement_date for m in movements), today)
+    day = _price_day(terms, rates, movements, today)
+    previous = ledger_module.previous_business(day)
+    state = bank_ledger(db, instrument, movements, day, days=[previous, day], rates=rates)
     if state.matured_on is not None or not state.open_lots():
         return None
-    terms = terms_of(instrument)
     group = group_of(terms)
-    value = state.value(today)
+    value = state.value(day)
     cost = state.cost
     before = state.snapshots.get(previous)
     # Only a day without applications or redemptions: the change is the curve's.
@@ -479,7 +492,7 @@ def bank_position(
             quantity=ONE,
             acquisition_cost=cost,
             last_close=value,
-            last_trading_date=today,
+            last_trading_date=day,
             market_value=value,
             currency="BRL",
             sync=_ready(),
@@ -488,7 +501,7 @@ def bank_position(
             net_purchases=state.purchases,
             daily_change=change,
             daily_change_percentage=change / before.value if change is not None else None,
-            daily_change_date=today if change is not None else None,
+            daily_change_date=day if change is not None else None,
             # The curve always has a value: only a movement leaves no change.
             daily_change_applies=change is not None,
             asset_class=ASSET_CLASS,

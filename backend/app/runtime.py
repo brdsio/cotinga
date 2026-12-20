@@ -198,11 +198,14 @@ class Runtime:
             }
             if not asked:
                 return 0
+            held = held_instruments(db)
             listed = [instrument_id for instrument_id in asked if not self.own_source(db, instrument_id)]
         self.picked_up.update(asked)
         if listed and self.official_documents is not None:
             self.official_documents.expect(listed)
-        return self.refresh_queue.enqueue((instrument_id, "sync", "open") for instrument_id in asked)
+        return self.refresh_queue.enqueue(
+            (instrument_id, "sync", "open" if instrument_id in held else "closed") for instrument_id in asked
+        )
 
     def merge_and_sync(self) -> None:
         """A year of B3 quotes may link old codes to new ones."""

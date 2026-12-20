@@ -137,7 +137,8 @@ regras do calendário da B3.
 1. Todos os downloads são anunciados à tela, que os lista desde o começo.
 2. As fontes são baixadas ao mesmo tempo, cada uma na sua sequência (abaixo).
 3. Assim que os arquivos de um mercado terminam, os ativos dele entram na
-   fila. Um download lento não segura os outros mercados.
+   fila. Os ativos em carteira dos outros mercados podem avançar enquanto
+   um download demora.
 4. Com a fila vazia, os meses mais antigos que a CVM ainda corrige são
    baixados de novo, em silêncio. Se alguma cota mudou, os fundos são
    sincronizados outra vez.
@@ -188,8 +189,9 @@ A ordem de atendimento é:
 3. a classe: Tesouro, fundos, bolsa, debêntures e, por fim, CRI e CRA;
 4. a ordem de chegada.
 
-Depois do último ativo em carteira há uma pausa de 5 segundos antes dos
-vendidos, para a tela recarregar sem disputa.
+Os encerrados aguardam todos os ativos em carteira da rodada, inclusive os
+que ainda dependem de downloads. Depois do último ativo em carteira há uma
+pausa de 5 segundos para a tela recarregar sem disputa.
 
 Um ativo não entra duas vezes pelo mesmo motivo. Uma sincronização substitui a
 cotação que esperava pelo mesmo ativo, porque também traz o preço; e uma

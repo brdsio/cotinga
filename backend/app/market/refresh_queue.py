@@ -220,7 +220,10 @@ class RefreshQueue:
         (under the lock)."""
         now = utc_now()
         if not self._preparing():
-            self._expected = {}  # Every market is in: the announced are queued.
+            if self._expected:
+                # An announced holding may have disappeared during the download.
+                self._expected.clear()
+                self._wake.notify()
             busy = {group for _, group in self._waiting.values()}
             if self._running is not None:
                 busy.add(self._running["group"])
@@ -292,15 +295,22 @@ class RefreshQueue:
 
     # The worker ---------------------------------------------------------
     def _next(self) -> tuple[int, str, str] | None:
-        """The next live item, under the lock; None with the queue empty."""
-        while self._heap:
-            _, _, _, sequence, instrument_id, kind, group = heapq.heappop(self._heap)
-            if sequence in self._cancelled:
-                self._cancelled.discard(sequence)  # Its state left with it, in enqueue.
-                continue
-            self._waiting.pop((instrument_id, kind), None)
-            return instrument_id, kind, group
-        return None
+        """Take the next live item under the lock, or retry after a wait."""
+        while self._heap and self._heap[0][3] in self._cancelled:
+            self._cancelled.remove(heapq.heappop(self._heap)[3])
+        if not self._heap:
+            return None
+        if self._heap[0][-1] == "closed":
+            if any(group == "open" for group, _ in self._expected.values()):
+                self._wake.wait()
+                return None
+            pause = self._closed_after - time.monotonic()
+            if pause > 0:
+                self._wake.wait(timeout=pause)
+                return None
+        _, _, _, _, instrument_id, kind, group = heapq.heappop(self._heap)
+        self._waiting.pop((instrument_id, kind), None)
+        return instrument_id, kind, group
 
     def _work(self) -> None:
         while True:
@@ -308,10 +318,6 @@ class RefreshQueue:
                 self._wake.wait_for(lambda: self._stopped or bool(self._heap))
                 if self._stopped:
                     return
-                pause = self._closed_after - time.monotonic()
-                if self._heap[0][-1] == "closed" and pause > 0:
-                    self._wake.wait(timeout=pause)  # Something held arriving meanwhile goes first.
-                    continue
                 item = self._next()
                 if item is None:
                     continue

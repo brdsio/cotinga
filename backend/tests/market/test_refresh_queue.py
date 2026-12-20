@@ -10,7 +10,7 @@ from uuid import uuid4
 
 from sqlmodel import Session, select
 
-from app.market.data import QUOTE_MIN_AGE, quote_due, refresh_quote
+from app.market.data import QUOTE_MIN_AGE, queue_sync, quote_due, refresh_quote
 from app.market.refresh_queue import RefreshFailure, RefreshQueue
 from app.models import CurrentQuote, DailyPrice, Instrument, Movement
 from app.sources.market_source import MarketPrice, MarketSeries
@@ -34,6 +34,52 @@ def test_held_instruments_go_before_sold_ones_and_quotes_before_syncs():
         [(1, "sync", "closed"), (2, "sync", "open"), (3, "quote", "closed"), (4, "quote", "open"), (5, "sync", "open")],
     )
     assert order == [("quote", 4), ("sync", 2), ("sync", 5), ("quote", 3), ("sync", 1)]
+
+
+def test_external_pending_sync_without_a_position_joins_closed_group(client, app):
+    register(client)
+    runtime = app.state.runtime
+    with runtime.database.session() as db:
+        instrument = Instrument(market="B3", ticker="TEST3")
+        db.add(instrument)
+        db.flush()
+        instrument_id = instrument.id
+        queue_sync(db, instrument_id)
+    assert runtime.queue_external_syncs() == 1
+    assert runtime.refresh_queue.snapshot()["groups"]["closed"]["queued"] == [instrument_id]
+
+
+def test_closed_waits_for_held_download_even_after_pause():
+    order = []
+    queue = RefreshQueue(lambda kind, instrument_id: order.append(instrument_id), group_pause=0)
+    queue.plan(["slow", "other"])
+    queue.expect([(2, "open"), (3, "closed")])
+    queue.enqueue([(1, "sync", "closed")])
+    queue.start()
+    try:
+        assert not queue.wait_drained(timeout=0.2)
+        queue.enqueue([(2, "sync", "open")])
+        queue.step_finished("slow")
+        assert queue.wait_drained(timeout=5)
+        assert order == [2, 1]
+    finally:
+        queue.stop()
+
+
+def test_failed_download_releases_closed_when_held_sync_never_arrives():
+    order = []
+    queue = RefreshQueue(lambda kind, instrument_id: order.append(instrument_id), group_pause=0)
+    queue.plan(["slow"])
+    queue.expect([(2, "open")])
+    queue.enqueue([(1, "sync", "closed")])
+    queue.start()
+    try:
+        assert not queue.wait_drained(timeout=0.2)
+        queue.step_finished("slow", failed=True)
+        assert queue.wait_idle(timeout=5)
+        assert order == [1]
+    finally:
+        queue.stop()
 
 
 def test_syncs_queued_later_with_a_lower_rank_go_first_inside_their_group():

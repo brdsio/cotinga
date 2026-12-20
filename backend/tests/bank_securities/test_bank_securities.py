@@ -768,12 +768,32 @@ def _case(client, app, post_headers, issuers):
         assert response.status_code == 201, response.text
         return response.json()["instrument_id"]
 
-    def details(instrument):
+    def details(instrument, today=date(2026, 11, 25)):
         with Session(app.state.database.engine) as db:
             user = db.exec(select(User)).one()
-            return bank_details(db, user.id, instrument, None, today=date(2026, 11, 25))
+            return bank_details(db, user.id, instrument, None, today=today)
 
     return record, details
+
+
+def test_cdb_weekend_keeps_friday_price_but_counts_calendar_days(client, app, post_headers, issuers):
+    record, details = _case(client, app, post_headers, issuers)
+    instrument = record("application", "2026-11-24", "10000")
+    friday = date(2026, 11, 27)
+    close = details(instrument, friday)
+    for day in (28, 29):
+        page = details(instrument, date(2026, 11, day))
+        assert page.summary.value_date == page.position.last_trading_date == friday
+        assert page.history.points == close.history.points
+        assert page.history.through == friday
+        assert page.position.daily_change_date == friday
+        assert page.position.daily_change == close.position.daily_change > 0
+        assert page.summary.value == close.summary.value
+        assert page.lots[0].days == day - 24
+        assert page.lots[0].iof < close.lots[0].iof
+    monday = details(instrument, date(2026, 11, 30))
+    assert monday.summary.value > close.summary.value
+    assert len(monday.history.points) == len(close.history.points) + 1
 
 
 def test_partial_redemptions_keep_the_total_result_and_chain_the_return(client, app, post_headers, issuers):
