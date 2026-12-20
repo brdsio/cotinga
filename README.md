@@ -48,22 +48,21 @@ e das posições de todos os portfólios.
 
 ## Quanto cada investimento já rendeu?
 
-A cota de um FII pode estar abaixo do preço de compra e, ainda assim, os
-rendimentos acumulados podem ter compensado a queda. Nos
-[detalhes do investimento](docs/telas/investimentos.md), confira a rentabilidade
-e veja quanto do resultado veio da variação do preço e quanto veio de proventos.
-
-**Evolução financeira** reúne o valor da posição, o custo do que continua
-em carteira e os proventos acumulados. Neste exemplo, os rendimentos de
-HGLG11 mais que compensaram a queda no valor das cotas.
-
-![Valor da posição em HGLG11 abaixo do custo de aquisição e resultado positivo com os rendimentos](docs/screenshots/investimento-fii.webp)
+O preço da ação ou da cota de um fundo conta só parte da história.
+Nos [detalhes do investimento](docs/telas/investimentos.md), veja quanto
+os dividendos, juros sobre capital próprio e rendimentos somaram ao retorno.
+As duas telas abaixo mostram a mesma posição em Petrobras.
 
 **Preço e eventos** marca compras, vendas e distribuições no gráfico de
 preços sem ajuste por proventos. Em PETR4, os triângulos indicam as operações
 e os cifrões, os proventos.
 
 ![Compras, duas vendas parciais e proventos no gráfico de preços de PETR4](docs/screenshots/investimento-acao.webp)
+
+**Evolução financeira** compara o valor da posição com o custo das ações
+que continuam em carteira. A terceira linha mostra os proventos acumulados.
+
+![Evolução financeira de PETR4 com valor da posição, custo e proventos](docs/screenshots/investimento-evolucao.webp)
 
 O **Histórico** reúne as operações e os eventos desde a primeira compra.
 Na bolsa, você pode abrir o documento de origem de cada provento.
@@ -79,8 +78,10 @@ Mesmo depois da última venda, o resultado fica disponível em **Encerrados**.
 
 ## A carteira no dia a dia
 
-Separe os investimentos por pessoa, reúna diferentes corretoras e consulte
-o patrimônio consolidado. Veja a [alocação](docs/telas/alocacao.md) por classe
+Organize portfólios por objetivo, prazo, classe de ativo, familiar ou cliente.
+Reúna diferentes corretoras e acompanhe cada portfólio ou o conjunto.
+Registre as operações, importe notas de corretagem ou peça ao seu agente
+para cadastrá-las [pelo MCP](#usar-com-um-assistente-via-mcp). Veja a [alocação](docs/telas/alocacao.md) por classe
 e ativo, os [prazos de resgate](docs/telas/liquidez.md) e a
 [cobertura do FGC](docs/telas/garantias.md). Acompanhe a
 [apuração mensal do DARF e a declaração anual](docs/telas/imposto-de-renda.md).
@@ -95,6 +96,17 @@ e ativo, os [prazos de resgate](docs/telas/liquidez.md) e a
 ![Prazos para o dinheiro ficar disponível e percentual acumulado por faixa](docs/screenshots/liquidez.webp)
 
 ![Valores cobertos pelo FGC por conglomerado financeiro](docs/screenshots/garantias.webp)
+
+</details>
+
+<details>
+<summary>Apuração mensal do DARF</summary>
+
+Acompanhe vendas isentas e tributáveis, prejuízos e o imposto devido.
+Na demonstração, as vendas de IVVB11 geraram DARF em fevereiro, agosto
+e novembro de 2026.
+
+![Apuração do DARF de 2026 da mesma carteira, com valores e vencimentos](docs/screenshots/darf.webp)
 
 </details>
 
