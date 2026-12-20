@@ -114,8 +114,9 @@ posição, o valor investido e os proventos acumulados.
 
 Ao passar sobre uma marca de provento, a dica mostra o valor por unidade
 e o total da posição. A data de pagamento só aparece quando conhecida.
-Quando há vários proventos no mesmo ponto, a dica os alinha em uma tabela,
-uma linha por distribuição.
+Cada provento tem seu próprio bloco. A dica arredonda valores por unidade
+abaixo de um real para até quatro casas decimais, preservando a precisão
+de valores menores que R$ 0,0001. O total usa o valor original.
 
 Índices de comparação podem ser ligados. Partem do primeiro preço do gráfico,
 e a tela avisa quando reinvestem proventos. O padrão é o CDI; ações e fundos
