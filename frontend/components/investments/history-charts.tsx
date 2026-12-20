@@ -115,6 +115,25 @@ const axisDate = (data: { day: number }[]) => {
   }
 }
 
+// Keep very small payments visible, even below the usual four decimal places.
+function distributionUnit(event: InvestmentEvent) {
+  const value = event.adjusted_amount_per_share ?? event.amount_per_share
+  return value == null || Math.abs(Number(value)) < 0.0001
+    ? value
+    : Number(value).toFixed(4)
+}
+
+function paymentLine(event: InvestmentEvent) {
+  const payment = distributionPayment(event)
+  if (!payment) return null
+  return (
+    <p>
+      {event.ex_date ? "Data-ex · " : null}
+      {payment}
+    </p>
+  )
+}
+
 export function InvestmentChartTooltip({
   point,
   events,
@@ -147,30 +166,11 @@ export function InvestmentChartTooltip({
   const { investmentMoney } = useMoney()
   const money = (value: string | number | null | undefined, unit = false) =>
     value == null ? "Indisponível" : investmentMoney(value, currency, unit)
-  const payments = new Map<string | null, InvestmentEvent[]>()
-  if (
-    !financial &&
-    events.length > 1 &&
-    events.every((event) => markerType(event) === "distribution")
-  ) {
-    for (const event of events) {
-      const payment = distributionPayment(event)
-      const group = payments.get(payment)
-      if (group) group.push(event)
-      else payments.set(payment, [event])
-    }
-  }
-  const total = (event: InvestmentEvent) =>
-    money(
-      event.net_amount ?? event.calculated_gross_amount ?? event.gross_amount
-    )
-  const perUnit = (event: InvestmentEvent) =>
-    money(event.adjusted_amount_per_share ?? event.amount_per_share, true)
   return (
     <div
       role="tooltip"
       id={id}
-      className="pointer-events-none grid w-max max-w-[min(24rem,90vw)] gap-1 rounded-md bg-popover p-3 text-sm text-popover-foreground tabular-nums ring-1 ring-dialog-border"
+      className="pointer-events-none grid w-max max-w-[min(22rem,90vw)] gap-1 rounded-md bg-popover p-3 text-sm text-popover-foreground tabular-nums ring-1 ring-dialog-border"
     >
       <p className="font-medium">
         {historyDate(point.date)}
@@ -197,53 +197,6 @@ export function InvestmentChartTooltip({
             <p>Proventos acumulados: {money(point.distributions)}</p>
           ) : null}
         </>
-      ) : payments.size ? (
-        <table className="mt-1 text-right text-xs">
-          <thead className="text-muted-foreground">
-            <tr>
-              <th className="text-left font-medium">Provento</th>
-              <th className="px-2 font-medium">
-                Por {instrumentUnit(instrumentType)}
-              </th>
-              <th className="font-medium">Total da posição</th>
-            </tr>
-          </thead>
-          {Array.from(payments, ([payment, items]) => (
-            <tbody key={payment ?? "undated"} className="border-t">
-              {payment ? (
-                <tr>
-                  <th
-                    scope="rowgroup"
-                    colSpan={3}
-                    className="pt-1 text-left font-medium text-muted-foreground"
-                  >
-                    {payment}
-                  </th>
-                </tr>
-              ) : null}
-              {items.map((event) => {
-                const rate = distributionYield(event)
-                return (
-                  <tr key={event.id}>
-                    <th
-                      scope="row"
-                      className="text-left leading-[17px] font-normal"
-                    >
-                      {eventLabel(event)} {rate ? `(${rate})` : null}
-                    </th>
-                    <td className="px-2">{perUnit(event)}</td>
-                    <td>
-                      {event.market_only ? "—" : total(event)}
-                      {event.net_amount != null && Number(event.withholding) > 0
-                        ? " líquido"
-                        : null}
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          ))}
-        </table>
       ) : (
         <>
           {events.map((event) => (
@@ -278,21 +231,23 @@ export function InvestmentChartTooltip({
                 <>
                   <p>
                     {eventLabel(event)} por {instrumentUnit(instrumentType)}:{" "}
-                    {perUnit(event)}
+                    {money(distributionUnit(event), true)}
                     {distributionYield(event)
                       ? ` (${distributionYield(event)})`
                       : null}
                   </p>
-                  {distributionPayment(event) ? (
-                    <p>Data-ex · {distributionPayment(event)}</p>
-                  ) : null}
+                  {paymentLine(event)}
                   {/* Without a position on the data-com, the amount per share says it all. */}
                   {event.market_only ? null : (
                     <p>
                       {event.net_amount != null && Number(event.withholding) > 0
                         ? "Total líquido da posição:"
                         : "Total da posição:"}{" "}
-                      {total(event)}
+                      {money(
+                        event.net_amount ??
+                          event.calculated_gross_amount ??
+                          event.gross_amount
+                      )}
                     </p>
                   )}
                 </>
