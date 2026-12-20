@@ -62,7 +62,10 @@ O valor de R$ 1 aplicado num dia é `G(hoje) / G(dia da aplicação)`, em que `G
 | `ipca` | taxa real, % ao ano | IPCA × `(1 + taxa)^(1/252)` por dia útil |
 
 - O rendimento de um dia útil aparece no dia útil seguinte. Fim de semana e
-  feriado repetem o valor anterior.
+  feriado repetem o valor anterior. Para CDB prefixado ou ligado ao CDI,
+  a carteira e o gráfico mantêm a data do último dia útil, sem criar um
+  preço no fim de semana ou feriado. Operações e vencimentos conservam
+  suas datas. O prazo para IR e IOF continua em dias corridos.
 - Os dias úteis passados são os dias da série do CDI; fora dela, vale o
   calendário nacional.
 - Depois do último CDI publicado, ele se repete. Sem CDI no começo do período,

@@ -38,6 +38,7 @@ from .services import (
     ZERO,
     BankNotFound,
     _days,
+    _price_day,
     _returns,
     bank_position,
     curve,
@@ -71,14 +72,14 @@ def bank_details(
     terms = terms_of(instrument)
     first = movements[0].movement_date
     rates = curve(db, first, today)
-    end = min(today, terms.maturity)
-    days = _days(movements, terms, rates, today)
-    state = replay(movements, terms, rates, today, days=days, liquidated_on=liquidated_on(instrument))
-    value_day = end
+    through = _price_day(terms, rates, movements, today)
+    value_day = min(through, terms.maturity)
+    days = _days(movements, terms, rates, through)
+    state = replay(movements, terms, rates, through, days=days, liquidated_on=liquidated_on(instrument))
     lots = []
     for lot in state.open_lots():
         value = state.value_of(lot, value_day)
-        part = figures(terms, lot.day, value_day, value, lot.cost)
+        part = figures(terms, lot.day, today, value, lot.cost)
         lots.append(
             BankLotResponse(
                 movement_id=lot.movement.id,
@@ -87,7 +88,7 @@ def bank_details(
                 date=lot.day,
                 amount=(lot.movement.quantity * lot.movement.unit_price).quantize(CENTS),
                 cost=lot.cost,
-                days=(value_day - lot.day).days,
+                days=(today - lot.day).days,
                 value=value,
                 quantity=lot.quantity,
                 unit_price=lot.movement.unit_price if lot.quantity is not None else None,
@@ -115,7 +116,7 @@ def bank_details(
         projected = ZERO
         for lot in state.open_lots():
             if lot.rate not in futures:
-                futures[lot.rate] = rates.index(terms.at(lot.rate), today, terms.maturity)[terms.maturity]
+                futures[lot.rate] = rates.index(terms.at(lot.rate), value_day, terms.maturity)[terms.maturity]
             projected += state.value_of(lot, value_day) * futures[lot.rate]
     gross_return, net_return = _returns(state, days)
     summary = BankSummaryResponse(
@@ -152,7 +153,7 @@ def bank_details(
             period="",
         )
     )
-    limitations = rates.missing(terms, first, end)
+    limitations = rates.missing(terms, first, value_day)
     if state.liquidated_on is not None:
         limitations.append(
             f"Emissor em liquidação extrajudicial desde {state.liquidated_on:%d/%m/%Y}: o título parou de render "
@@ -207,7 +208,7 @@ def bank_details(
             summary=summary,
             matured_on=state.matured_on,
             liquidated_on=state.liquidated_on,
-            history=_history(movements, state, days, today, first, terms),
+            history=_history(movements, state, days, through, first, terms),
             portfolio_id=portfolio_id,
             investment_account_id=investment_account_id,
             limitations=limitations,
