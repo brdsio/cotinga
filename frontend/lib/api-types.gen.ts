@@ -59,6 +59,23 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  "/api/allocation/{instrument_id}": {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** Change Allocation */
+    put: operations["change_allocation_api_allocation__instrument_id__put"]
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   "/api/auth/login": {
     parameters: {
       query?: never
@@ -1352,6 +1369,10 @@ export interface components {
     }
     /** AllocationItemResponse */
     AllocationItemResponse: {
+      /** Additional Versions */
+      additional_versions: {
+        [key: string]: number
+      } | null
       /**
        * Allocation Class
        * @enum {string}
@@ -1379,6 +1400,22 @@ export interface components {
         | "private_credit"
         | "corporate_bond"
         | "securitized_credit"
+      /**
+       * Automatic Class
+       * @enum {string}
+       */
+      automatic_class:
+        | "stocks"
+        | "fii"
+        | "etf"
+        | "bdr"
+        | "equity_funds"
+        | "other_listed"
+        | "post"
+        | "pre"
+        | "inflation"
+        | "multimarket"
+        | "currency"
       /** Detail */
       detail: string
       /**
@@ -1388,6 +1425,18 @@ export interface components {
       group: "equity" | "fixed_income" | "alternative"
       /** Instrument Id */
       instrument_id: number
+      /** Manual */
+      manual: boolean
+      /**
+       * Mixed Automatic Classes
+       * @default false
+       */
+      mixed_automatic_classes: boolean
+      /**
+       * Multiple Maturities
+       * @default false
+       */
+      multiple_maturities: boolean
       /** Name */
       name: string
       /**
@@ -1401,6 +1450,33 @@ export interface components {
         | null
       /** Value */
       value: string
+      /** Version */
+      version: number
+    }
+    /** AllocationPreferenceRequest */
+    AllocationPreferenceRequest: {
+      /** Additional Versions */
+      additional_versions?: {
+        [key: string]: number
+      } | null
+      /** Allocation Class */
+      allocation_class:
+        | (
+            | "stocks"
+            | "fii"
+            | "etf"
+            | "bdr"
+            | "equity_funds"
+            | "other_listed"
+            | "post"
+            | "pre"
+            | "inflation"
+            | "multimarket"
+            | "currency"
+          )
+        | null
+      /** Version */
+      version: number
     }
     /** AllocationResponse */
     AllocationResponse: {
@@ -5444,6 +5520,44 @@ export interface operations {
         content: {
           "application/json": components["schemas"]["AllocationResponse"]
         }
+      }
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"]
+        }
+      }
+    }
+  }
+  change_allocation_api_allocation__instrument_id__put: {
+    parameters: {
+      query?: never
+      header?: {
+        "X-CSRF-Token"?: string | null
+      }
+      path: {
+        instrument_id: number
+      }
+      cookie?: {
+        cotinga_csrf?: string | null
+        cotinga_session?: string | null
+      }
+    }
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["AllocationPreferenceRequest"]
+      }
+    }
+    responses: {
+      /** @description Successful Response */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
       }
       /** @description Validation Error */
       422: {

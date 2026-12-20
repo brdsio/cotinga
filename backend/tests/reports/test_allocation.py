@@ -143,3 +143,75 @@ def test_pension_multimarket_is_alternative(client, app, post_headers, funds):  
     (item,) = client.get("/api/allocation").json()["items"]
     assert (item["group"], item["allocation_class"]) == ("alternative", "multimarket")
     assert item["detail"].startswith("Previdência")
+
+    url = f"/api/allocation/{item['instrument_id']}"
+    change = {"allocation_class": "inflation", "version": item["version"]}
+    assert client.put(url, headers=send, json=change).status_code == 204
+    assert client.put(url, headers=send, json=change).status_code == 409
+    report = client.get(f"/api/allocation?portfolio_id={portfolio}").json()
+    (changed,) = report["items"]
+    assert changed["manual"] and changed["automatic_class"] == "multimarket"
+    assert changed["group"] == "fixed_income" and changed["allocation_class"] == "inflation"
+    assert changed["value"] == item["value"] == report["total"]
+    reset = {"allocation_class": None, "version": changed["version"]}
+    assert client.put(url, headers=send, json=reset).status_code == 204
+    (restored,) = client.get("/api/allocation").json()["items"]
+    assert not restored["manual"] and restored["allocation_class"] == "multimarket"
+
+
+def test_cdb_maturities_and_group_edit(client, app, post_headers, issuers):  # noqa: F811
+    app.state.runtime.bank_issuers = issuers
+    portfolio = register(client).json()["portfolio"]["id"]
+    account = client.get("/api/portfolio").json()["accounts"][0]["id"]
+    send = fund_headers(client, post_headers)
+
+    def invest(n, **terms):
+        return apply(client, send, portfolio, account, n, amount="1000.00", **terms)
+
+    invest(1)
+    (single,) = client.get("/api/allocation").json()["items"]
+    assert single["name"].endswith(" · 01/2030") and "%" not in single["name"]
+    assert single["additional_versions"] is None
+    invest(2, rate="12")
+    (same,) = client.get("/api/allocation").json()["items"]
+    assert not same["multiple_maturities"] and "02/01/2030" in same["name"]
+    invest(3, maturity="2030-01-15")
+    report = client.get("/api/allocation").json()
+    (row,) = report["items"]
+    assert single["detail"] == same["detail"] == row["detail"] == "CDB"
+    assert row["multiple_maturities"] and row["value"] == report["total"]
+    assert row["name"].endswith(" · Múltiplos Vencimentos")
+    assert "Prefixado" not in row["name"] and "títulos" not in row["name"]
+    assert len(row["additional_versions"]) == 2
+    url = f"/api/allocation/{row['instrument_id']}"
+    body = {"allocation_class": "post", "version": row["version"], "additional_versions": row["additional_versions"]}
+    assert client.put(url, headers=send, json=body).status_code == 204
+    (changed,) = client.get("/api/allocation").json()["items"]
+    assert changed["allocation_class"] == "post" and changed["value"] == row["value"]
+
+    # A stale sibling must leave even the first title unchanged.
+    reset = {"allocation_class": None, "version": changed["version"], "additional_versions": row["additional_versions"]}
+    assert client.put(url, headers=send, json=reset).status_code == 409
+    assert client.get("/api/allocation").json()["items"] == [changed]
+    reset["additional_versions"] = changed["additional_versions"]
+    assert client.put(url, headers=send, json=reset).status_code == 204
+    (restored,) = client.get("/api/allocation").json()["items"]
+    assert restored["allocation_class"] == "pre" and not restored["manual"]
+
+
+def test_cdb_indexers_stay_separate_in_post(client, app, post_headers, issuers):  # noqa: F811
+    app.state.runtime.bank_issuers = issuers
+    portfolio = register(client).json()["portfolio"]["id"]
+    account = client.get("/api/portfolio").json()["accounts"][0]["id"]
+    send = fund_headers(client, post_headers)
+    with Session(app.state.database.engine) as db:
+        for day, rate in flat_cdi(date(2025, 9, 1), date.today() - timedelta(days=1)).items():
+            db.add(BenchmarkQuote(benchmark="cdi", day=day, value=rate, source="test"))
+        db.commit()
+    for n, (indexer, rate) in enumerate([("cdi", "100"), ("cdi", "102"), ("cdi_spread", "1"), ("cdi_spread", "2")], 1):
+        apply(client, send, portfolio, account, n, amount="1000.00", indexer=indexer, rate=rate)
+    rows = client.get("/api/allocation").json()["items"]
+    assert len(rows) == 2
+    assert {row["allocation_class"] for row in rows} == {"post"}
+    assert all(len(row["additional_versions"]) == 1 for row in rows)
+    assert all("CDI" not in row["name"] for row in rows)

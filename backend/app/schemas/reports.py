@@ -342,7 +342,19 @@ AllocationClass = Literal[
 ]
 
 
+class AllocationPreferenceRequest(BaseModel):
+    additional_versions: dict[int, int] | None = None
+    allocation_class: AllocationClass | None
+    version: int
+
+
 class AllocationItemResponse(BaseModel):
+    additional_versions: dict[int, int] | None = None
+    multiple_maturities: bool = False
+    mixed_automatic_classes: bool = False
+    automatic_class: AllocationClass
+    manual: bool
+    version: int
     instrument_id: int
     name: str
     asset_class: AssetClass
