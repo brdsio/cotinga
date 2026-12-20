@@ -294,15 +294,15 @@ test("a distribution only shows the payment line when a date is available", () =
     render([dated]),
     /Data-ex · (pagamento|a receber em) 15\/04\/2025/
   )
-  const grouped = render([
+  const multiple = render([
     event,
     dated,
-    { ...event, id: "other", payment_date: dated.payment_date },
+    { ...event, id: "other", amount_per_share: "0.00001234" },
   ])
-  assert.match(grouped, /<table/)
-  assert.match(grouped, /Por ação/)
-  assert.equal((grouped.match(/0,12345678/g) ?? []).length, 3)
-  assert.match(grouped, /10,35/)
-  assert.equal(grouped.split("15/04/2025").length, 2)
-  assert.doesNotMatch(grouped, /Data-ex<|Total da posição:/)
+  assert.doesNotMatch(multiple, /<table|Data-ex<|0,12345678/)
+  assert.equal((multiple.match(/0,1235/g) ?? []).length, 2)
+  assert.match(multiple, /0,00001234/)
+  assert.match(multiple, /Total líquido da posição: R\$\s10,35/)
+  assert.equal((multiple.match(/Total da posição:/g) ?? []).length, 2)
+  assert.doesNotMatch(render([{ ...dated, ex_date: null }]), /Data-ex/)
 })
