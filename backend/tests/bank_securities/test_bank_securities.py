@@ -398,6 +398,34 @@ def application(portfolio, account, **values):
     return base | values
 
 
+@pytest.mark.parametrize("daily", [False, True])
+def test_sunday_maturity_counts_as_a_redemption_in_returns(client, app, post_headers, issuers, daily):
+    app.state.runtime.bank_issuers = issuers
+    portfolio = register(client).json()["portfolio"]["id"]
+    account = client.get("/api/portfolio").json()["accounts"][0]["id"]
+    with Session(app.state.database.engine) as db:
+        for day, rate in flat_cdi(date(2024, 1, 2), date(2024, 2, 5)).items():
+            db.add(BenchmarkQuote(benchmark="cdi", day=day, value=rate, source="test"))
+        db.commit()
+    body = application(portfolio, account)
+    body["terms"].update(maturity="2024-02-04", daily_liquidity=daily)
+    response = client.post("/api/bank-securities/movements", headers=headers(client, post_headers), json=body)
+    assert response.status_code == 201, response.text
+    instrument = response.json()["instrument_id"]
+    details = client.get(f"/api/bank-securities/{instrument}").json()
+    summary = details["summary"]
+    (event,) = details["maturities"]
+    invested = Decimal(body["amount"])
+    gross = Decimal(event["gross"]) / invested - 1
+    net = Decimal(event["net"]) / invested - 1
+    assert gross > net > 0
+    assert abs(Decimal(summary["result_percentage"]) - gross) < Decimal("1e-9")
+    assert abs(Decimal(summary["net_result_percentage"]) - net) < Decimal("1e-9")
+    (closed,) = client.get("/api/positions/closed").json()
+    assert closed["result_percentage"] == summary["net_result_percentage"]
+    assert event["date"] in {point["date"] for point in details["history"]["points"]}
+
+
 def test_bank_application_position_redemption_and_closing(client, app, post_headers, issuers):
     app.state.runtime.bank_issuers = issuers
     portfolio = register(client).json()["portfolio"]["id"]

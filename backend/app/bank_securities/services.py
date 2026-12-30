@@ -573,14 +573,13 @@ def bank_closed_positions(db: Session, user_id: int, portfolio_id: int | None = 
 
 def _days(movements: list[Movement], terms: BankTerms, rates: Curve, today: date) -> list[date]:
     """Every business day from the first application to today, and the days
-    of the operations: what the history and the time-weighted return walk.
+    of all flows, including automatic maturity on a non-business day.
     A title redeemed in full or matured ends ``CLOSED_TAIL_DAYS`` business
     days after it, as the financial evolution of any investment does."""
     first = min(m.movement_date for m in movements)
-    moved = {m.movement_date for m in movements}
-    days = [first + timedelta(days=offset) for offset in range((today - first).days + 1)]
-    days = [d for d in days if rates.business(d) or d in moved or d == today]
     state = replay(movements, terms, rates, today)
+    days = [first + timedelta(days=offset) for offset in range((today - first).days + 1)]
+    days = [d for d in days if rates.business(d) or d in state.flows or d == today]
     if state.open_lots():
         return days
     # Matured only if something was still held then: the maturity closed it.

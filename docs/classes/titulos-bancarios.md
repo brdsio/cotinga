@@ -216,6 +216,8 @@ a cobertura pode ser consultada em [Garantias](../telas/garantias.md).
   resgate.
 - O percentual é encadeado dia a dia (time-weighted). Entrada e saída de
   dinheiro não o mudam, e a aplicação só passa a render no dia útil seguinte.
+  O cálculo inclui o resgate automático na data do vencimento, mesmo em
+  fim de semana ou feriado. Em Encerrados, o percentual já desconta IR e IOF.
 - O valor projetado no vencimento é bruto e repete o último CDI ou IPCA.
 - O gráfico de um título encerrado termina cinco dias úteis depois do fim.
 - A variação do dia só aparece quando não houve operação desde o dia útil
