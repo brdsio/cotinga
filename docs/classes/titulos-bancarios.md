@@ -114,8 +114,12 @@ Um título é operado sempre do mesmo jeito: por valor ou por quantidade e PU.
 ### Vencimento
 
 No dia do vencimento, tudo o que resta é resgatado pelo valor na curva, com IR
-e IOF estimados. Como é calculado, não dá para editar. Depois dele o título não
-aceita operação.
+e IOF estimados. O vencimento calculado não pode ser editado.
+
+Em **Encerrados**, abra o título e use **Registrar operação** para lançar
+aplicações ou resgates com data anterior ao vencimento. O Cotinga recalcula
+o saldo resgatado no vencimento. Se um resgate anterior zerou a posição,
+o vencimento deixa de aparecer no histórico.
 
 ### Liquidez e carência
 
