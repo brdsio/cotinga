@@ -56,10 +56,9 @@ type Kind = "application" | "redemption"
 /** Where a title is held: a redemption comes from one of them. */
 export type BankHolding = Place
 
-/** The day after an ISO date: the first a maturity may fall on. */
-const nextDay = (value: string) => {
+const shiftDay = (value: string, offset: number) => {
   const day = new Date(`${value}T12:00:00`)
-  day.setDate(day.getDate() + 1)
+  day.setDate(day.getDate() + offset)
   return day.toLocaleDateString("en-CA")
 }
 
@@ -186,9 +185,11 @@ export function BankMovementForm({
   // A redemption from the menu picks among the titles held.
   const [titles, setTitles] = useState<BankTitle[] | null>(null)
   const [title, setTitle] = useState<BankTitle | null>(initialTitle ?? null)
-  const [day, setDay] = useState(
-    movement?.movement_date ?? prefill?.date ?? lastWeekday()
-  )
+  const lastDay = initialTitle ? shiftDay(initialTitle.maturity, -1) : undefined
+  const [day, setDay] = useState(() => {
+    const date = movement?.movement_date ?? prefill?.date ?? lastWeekday()
+    return lastDay && date > lastDay ? "" : date
+  })
   const [amount, setAmount] = useState(
     movement?.amount ?? prefill?.amount ?? ""
   )
@@ -646,7 +647,7 @@ export function BankMovementForm({
                     name="maturity"
                     calendar="any"
                     future
-                    min={day ? nextDay(day) : undefined}
+                    min={day ? shiftDay(day, 1) : undefined}
                     minReason="O vencimento tem de ser depois da data da aplicação."
                     value={maturity}
                     onChange={setMaturity}
@@ -710,6 +711,8 @@ export function BankMovementForm({
                 problem={form.problem("bank-date")}
                 name="movement_date"
                 calendar="ANBIMA"
+                max={lastDay}
+                maxReason="A operação deve ser anterior ao vencimento do título."
                 value={day}
                 onChange={(value) => {
                   setDay(value)

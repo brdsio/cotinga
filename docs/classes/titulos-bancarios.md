@@ -114,8 +114,12 @@ Um título é operado sempre do mesmo jeito: por valor ou por quantidade e PU.
 ### Vencimento
 
 No dia do vencimento, tudo o que resta é resgatado pelo valor na curva, com IR
-e IOF estimados. Como é calculado, não dá para editar. Depois dele o título não
-aceita operação.
+e IOF estimados. O vencimento calculado não pode ser editado.
+
+Em **Encerrados**, abra o título e use **Registrar operação** para lançar
+aplicações ou resgates com data anterior ao vencimento. O Cotinga recalcula
+o saldo resgatado no vencimento. Se um resgate anterior zerou a posição,
+o vencimento deixa de aparecer no histórico.
 
 ### Liquidez e carência
 
@@ -212,6 +216,8 @@ a cobertura pode ser consultada em [Garantias](../telas/garantias.md).
   resgate.
 - O percentual é encadeado dia a dia (time-weighted). Entrada e saída de
   dinheiro não o mudam, e a aplicação só passa a render no dia útil seguinte.
+  O cálculo inclui o resgate automático na data do vencimento, mesmo em
+  fim de semana ou feriado. Em Encerrados, o percentual já desconta IR e IOF.
 - O valor projetado no vencimento é bruto e repete o último CDI ou IPCA.
 - O gráfico de um título encerrado termina cinco dias úteis depois do fim.
 - A variação do dia só aparece quando não houve operação desde o dia útil

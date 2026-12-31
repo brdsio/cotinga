@@ -159,7 +159,7 @@ export function BankSecurityDetailsView({
           actions={
             <Button
               ref={registerRef}
-              disabled={missing || matured}
+              disabled={missing}
               onClick={() => {
                 setMessage(null)
                 openedFrom(null)
